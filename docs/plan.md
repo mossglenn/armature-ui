@@ -2,7 +2,7 @@
 
 What this repository will hold, in what order, and how each tool moves to it. The design itself is `DESIGN.md`. Its decisions are recorded there and not repeated here.
 
-Everything below is **proposed** except where it says decided. Written 12-25-2026.
+The order and the contents of the steps are **proposed**, except where they say decided or done. Written and last changed 12-25-2026. What happened in each session is in `.claude/history/`.
 
 ## Where each tool stands
 
@@ -19,13 +19,61 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 
 ## Steps
 
-1. **Settle the design.** The open questions are answered (12-25-2026). So are the choices that shape every tool. About ten small ones in `DESIGN.md` are still marked [Proposed]; none holds up step 2.
-2. **The values as code.** Built 12-25-2026: `css/tokens.css`, written from `DESIGN.md`, and `css/theme.css`, which gives shadcn's names those values. The tests fail when the two disagree. Tried in a throwaway copy of Quiver, in both themes: panes, text, borders and links took the look at once. Its status labels keep their old colors, which are written into its own code.
-3. **The first components.** Button, field, select, list row, status, notice and dialog, on shadcn/ui with Radix. Each is shown on its own page, in both themes, with an accessibility check.
-4. **One real screen.** Quiver's item editor, built from those components. What it shows to be wrong is corrected here first.
-5. **Armature Desktop and the rest of Quiver.**
-6. **The viewer's graph,** with the six colors and the hatch. `docs/visual-language.md` in the Armature repository changes at the same time, since it still describes the eleven colors.
-7. **CoQui,** after its study.
+| Step | State |
+|---|---|
+| 1. Settle the design | Done 12-25-2026 |
+| 2. The values as code | Done 12-25-2026 (PR #3) |
+| 3. The first components | **Next** |
+| 4. One real screen: Quiver's item editor | After 3 |
+| 5. The rest of Quiver, and Armature Desktop | After 4 |
+| 6. The viewer's graph | After 3; does not wait for 4 or 5 |
+| 7. CoQui | After its study (decided) |
+
+### 1. Settle the design
+
+The questions that shape every tool are answered, in `DESIGN.md`, Decisions. About a dozen small choices there are still marked [Proposed]. None holds up step 3. The approved screens are pictured in `docs/drawings/`.
+
+### 2. The values as code
+
+`css/tokens.css` is written from `DESIGN.md`, and `css/theme.css` gives shadcn's names those values. The tests fail when the two disagree, when a contrast `DESIGN.md` states is untrue, or when text is hard to read in either theme.
+
+Tried in a throwaway copy of Quiver, in both themes: panes, text, borders, links and selected rows took the look at once. Two things did not. Its status labels have their colors written into Quiver's own code, and Geist was not loaded.
+
+### 3. The first components
+
+On shadcn/ui with Radix (decided). Seven to begin with, chosen because the item editor needs them:
+
+| Component | What it has to do |
+|---|---|
+| Button | Primary, secondary, quiet and destructive; an icon alone, with a name for screen readers |
+| Field | A visible label, one line or several, a message when something is wrong |
+| Menu | A choice from a list, and the item's status, which shows its color and shape |
+| List row | The name, then a quiet second line with the status as text; selected; not committed yet |
+| Status | Filled and as text, always with its shape and word; the marks for not committed, not sent and not filled in |
+| Notice | One sentence and at most one action |
+| Dialog | Takes the focus, closes with Escape, and says what stays when something is removed |
+
+Also in this step: Geist and Geist Mono shipped with the package, and a `cn` helper that knows our text sizes, since `tailwind-merge` otherwise drops one when a color follows it.
+
+**Done when** each has a page showing every state in both themes, passes an accessibility check in CI, works by keyboard, and Amos has looked at them. No tool uses them before that.
+
+**To decide first:** where those pages live. (a) Storybook, which CoQui already uses, with its accessibility check. (b) One plain page of our own. *Recommended: a.* It is a larger dependency, but the checks come with it and the stories move over with CoQui.
+
+### 4. One real screen
+
+Quiver's item editor, rebuilt from those components to match `docs/drawings/`. What it shows to be wrong is corrected here first, then in Quiver. This is the first change to a tool, so it goes through Quiver's own repository, branch and checks.
+
+### 5. The rest of Quiver, and Armature Desktop
+
+Their own copies of the basic components are deleted as each screen moves. Before Armature Desktop can use the package, this repository has to be public (below).
+
+### 6. The viewer's graph
+
+The six colors, and a card edge of 9 px in place of 3 so that the hatch can be read. `docs/visual-language.md` in the Armature repository changes at the same time, since it still describes the eleven colors.
+
+### 7. CoQui
+
+After its study. A redesign, since it has its own typefaces, backgrounds and two accents. Its blind review and its claims are behavior and do not change.
 
 ## How the tools get the shared code
 
