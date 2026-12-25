@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Armature apps
-description: The shared visual system for Armature's working software. Draft 10, 12-25-2026.
+description: The shared visual system for Armature's working software. Draft 11, 12-25-2026.
 colors:
   primary: "#0A7798"
   light:
@@ -211,6 +211,8 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 
 ### Interface palette
 
+**Themes.** Armature Desktop, the viewer and Quiver have a light and a dark theme, and follow the computer's setting. CoQui is light until it moves to this system. **[Decided: Amos, 12-25-2026]**
+
 | Token | Use | Status |
 |---|---|---|
 | `ground` | The window, side panes, lists | Decided (Paper, Graphite) |
@@ -329,7 +331,9 @@ Every screen starts from one of these. **[Proposed]**
 
 - Text the learner sees is in `content`; fields about it are in `body` below.
 - Boxes go around things a person types into, not around groups. Groups are separated by space or a `rule`.
-- Anything editable looks editable at rest: a `control` border, or a visible chevron for a menu.
+- **One part is open for editing at a time.** It shows its boxes, a 2 px `accent` line on its left, and a Done button. The other parts read as plain text, each with a quiet Edit button. **[Decided for an item's options: Amos, 12-25-2026; Proposed for the stem and other parts]**
+- Moving, removing and marking a part correct are offered only while it is open. **[Proposed]**
+- A menu that is always live, such as an item's status, keeps its border and chevron at rest.
 - Tools such as the drafter are buttons that open, never a panel above the content.
 - *Leads:* the content being edited.
 
@@ -407,6 +411,7 @@ shadcn's `accent` means a hover fill, not this file's accent. Do not map one to 
 - **List row.** Two lines: the name in `body`, then `meta`, with the status as colored text, never filled. Selected: the `selected` fill, the name in `body-strong`, and `aria-current`.
 - **Status chip.** The visual language's tones and words: Approved, Affirmed and Current are `ok`; Draft, In review, Open and Stale are `warn`; Declined is `bad`; the rest are `neutral`. It has two forms: as text in lists and tables, "Approved" included, and filled on the open record. **[Decided: Amos, 12-25-2026]**
 - **Something missing,** such as a distractor's purpose: a dashed `control` border around a short prompt, plus one count at the section's heading. Not the hatch, which marks where the reasoning is, not where it is absent. **[Proposed]**
+- **Work not yet committed or sent.** Words and a shape in `ink`, never a color: a solid dot and "Not committed yet" for an edit on this computer, an up arrow and "Not sent yet" for a commit that has not left it. It shows on the record's row and in the line that says where the work is. **[Decided: Amos, 12-25-2026; the shapes and "Not sent yet" are Proposed]**
 - **Notice.** One sentence and at most one action, on `ground` with a `rule` border. Color only for a problem.
 - **Dialog.** Focus moves in, Escape closes it, and focus returns where it was. Use Radix's; do not hand-build.
 - **Icons.** Lucide, 16 px, in `ink` or `ink-muted`, beside a word unless the meaning is universal. An icon alone has an accessible name.
@@ -436,13 +441,7 @@ shadcn's `accent` means a hover fill, not this file's accent. Do not map one to 
 
 ## Open questions
 
-Each needs Amos. The text above assumes the recommendation, except in question 5, where it still describes (a). A settled question leaves this list for Decisions, and its number is not used again.
-
-**Question 2. What marks work not yet saved or sent?** Quiver uses amber for it, and the visual language keeps amber for a record's status. (a) Keep amber. (b) Words and a shape, no color. *Recommended: b.*
-
-**Question 3. Which apps get a dark theme?** Desktop and the viewer follow the system now; Quiver has the values but never switches; CoQui is light by decision. *Recommended: Desktop, the viewer and Quiver now; CoQui when it moves to this system.*
-
-**Question 5. Do an editor's fields show their boxes at rest?** With every field boxed, Quiver's item editor shows about a dozen boxes at once, the busiest part of the screen. (a) Every field is boxed. (b) One option is open for editing at a time, boxed, with an Edit button on the rest; the others read as plain text. *Recommended: b.* It is calmer and reads like the item a learner sees, at the cost of one more click.
+None now. Questions 1 to 9 are settled and under Decisions. The next is number 10. Choices marked [Proposed] still wait for Amos.
 
 ## Decisions
 
@@ -459,6 +458,9 @@ Each needs Amos. The text above assumes the recommendation, except in question 5
 | 12-25-2026 | For now, Armature and every related tool use this one system, accent included | Replaces the 12-24 decision that a plugin keeps its own type, grounds and accent. One set of components serves every tool, and the tools look like a family |
 | 12-25-2026 | CoQui moves to this system after its study, not before | Participants should all see the same interface |
 | 12-25-2026 | This system lives in its own private repository, `armature-ui` | Armature's repository keeps interface patterns out, and one home stops each tool from drifting into its own copy |
+| 12-25-2026 | Work not yet committed or sent is marked with words and a shape, not amber | Amber already means Draft or In review, and one color should not mean two things |
+| 12-25-2026 | Desktop, the viewer and Quiver get a dark theme now; CoQui when it moves over | Desktop and the viewer already follow the computer's setting, and Quiver has dark values it never uses |
+| 12-25-2026 | In an editor, one option is open at a time and the rest read as plain text | Quiver's item editor showed about a dozen boxes at once. This is calmer and reads like the item a learner sees, at the cost of one more click |
 
 ## Sources
 

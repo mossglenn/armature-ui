@@ -19,7 +19,7 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 
 ## Steps
 
-1. **Settle the design.** Work through the open questions and the proposed choices in `DESIGN.md`.
+1. **Settle the design.** The open questions are answered (12-25-2026). The proposed choices in `DESIGN.md` remain.
 2. **The values as code.** One CSS file with the light and dark values, written from `DESIGN.md` so the two cannot disagree, and a check that fails when they do.
 3. **The first components.** Button, field, select, list row, status, notice and dialog, on shadcn/ui with Radix. Each is shown on its own page, in both themes, with an accessibility check.
 4. **One real screen.** Quiver's item editor, built from those components. What it shows to be wrong is corrected here first.
