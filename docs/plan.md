@@ -57,7 +57,7 @@ Also in this step: Geist and Geist Mono shipped with the package, and a `cn` hel
 
 **Done when** each has a page showing every state in both themes, passes an accessibility check in CI, works by keyboard, and Amos has looked at them. No tool uses them before that.
 
-**To decide first:** where those pages live. (a) Storybook, which CoQui already uses, with its accessibility check. (b) One plain page of our own. *Recommended: a.* It is a larger dependency, but the checks come with it and the stories move over with CoQui.
+**Shown in Storybook** (decided: Amos, 12-25-2026), as CoQui does. Each component has a story for each state, with a switch between the light and dark themes. As proposed, to match CoQui: Storybook 10, here on Vite since this repository has no Next.js; its accessibility check; and its Vitest add-on, which runs every story in a real browser in CI and fails on an accessibility problem. CoQui's stories can then move over with it in step 7.
 
 ### 4. One real screen
 
