@@ -1,0 +1,151 @@
+/* Generated from DESIGN.md by scripts/build-tokens.mjs. Do not edit: run `pnpm build`. */
+
+:root {
+  /* The same in both themes */
+  --armature-section: #3e4046;
+  --armature-section-line: #6a6b6e;
+  --armature-font-text: Geist, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --armature-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --armature-text-record-title: 24px;
+  --armature-text-record-title-line: 30px;
+  --armature-text-record-title-weight: 500;
+  --armature-text-record-title-tracking: -0.01em;
+  --armature-text-heading: 16px;
+  --armature-text-heading-line: 24px;
+  --armature-text-heading-weight: 500;
+  --armature-text-content: 18px;
+  --armature-text-content-line: 28px;
+  --armature-text-content-weight: 400;
+  --armature-text-body: 14px;
+  --armature-text-body-line: 20px;
+  --armature-text-body-weight: 400;
+  --armature-text-body-strong: 14px;
+  --armature-text-body-strong-line: 20px;
+  --armature-text-body-strong-weight: 500;
+  --armature-text-meta: 13px;
+  --armature-text-meta-line: 18px;
+  --armature-text-meta-weight: 400;
+  --armature-text-mono: 13px;
+  --armature-text-mono-line: 18px;
+  --armature-text-mono-weight: 400;
+  --armature-radius-chip: 4px;
+  --armature-radius-control: 6px;
+  --armature-radius-panel: 8px;
+  --armature-space-1: 4px;
+  --armature-space-2: 8px;
+  --armature-space-3: 12px;
+  --armature-space-4: 16px;
+  --armature-space-6: 24px;
+  --armature-space-8: 32px;
+  --armature-space-12: 48px;
+  --armature-motion-answer: 120ms;
+  --armature-motion-answer-easing: ease-out;
+}
+
+:root,
+.light {
+  color-scheme: light;
+  --armature-ground: #f7f6f3;
+  --armature-surface: #ffffff;
+  --armature-ink: #1f2125;
+  --armature-ink-muted: #5c5e63;
+  --armature-rule: #d8d6d0;
+  --armature-rule-strong: #bebdb9;
+  --armature-control: #808184;
+  --armature-accent: #0a7798;
+  --armature-accent-hover: #085f7a;
+  --armature-accent-ink: #f7f6f3;
+  --armature-selected: #dbe7e8;
+  --armature-danger: #b91c1c;
+  --armature-ok: #d0f4cc;
+  --armature-ok-ink: #224e1e;
+  --armature-ok-text: #2d7226;
+  --armature-warn: #ffe29a;
+  --armature-warn-ink: #6c4210;
+  --armature-warn-text: #955300;
+  --armature-bad: #9e2225;
+  --armature-bad-ink: #ffffff;
+  --armature-bad-text: #b91c1c;
+  --armature-neutral: #eae8e3;
+  --armature-neutral-ink: #3e4046;
+  --armature-neutral-text: #5c5e63;
+  --armature-graph-needs: #851a00;
+  --armature-graph-objectives: #498de5;
+  --armature-graph-assessment: #5a2a87;
+  --armature-graph-learning: #006c4b;
+  --armature-graph-structure: #d5607b;
+  --armature-graph-outcomes: #b28500;
+  --armature-graph-notes: #808184;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --armature-ground: #1f2125;
+    --armature-surface: #27292e;
+    --armature-ink: #f7f6f3;
+    --armature-ink-muted: #a9a8a4;
+    --armature-rule: #3a3c42;
+    --armature-rule-strong: #6a6b6e;
+    --armature-control: #808185;
+    --armature-accent: #68c1e6;
+    --armature-accent-hover: #8ed2f0;
+    --armature-accent-ink: #1f2125;
+    --armature-selected: #293740;
+    --armature-danger: #f07f77;
+    --armature-ok: #243c22;
+    --armature-ok-ink: #b6e7b0;
+    --armature-ok-text: #81ce79;
+    --armature-warn: #4f3815;
+    --armature-warn-ink: #fadb90;
+    --armature-warn-text: #eebc4a;
+    --armature-bad: #f28881;
+    --armature-bad-ink: #1f2125;
+    --armature-bad-text: #f07f77;
+    --armature-neutral: #3a3c42;
+    --armature-neutral-ink: #d4d4d8;
+    --armature-neutral-text: #a9a8a4;
+    --armature-graph-needs: #da7134;
+    --armature-graph-objectives: #53b1ff;
+    --armature-graph-assessment: #9e80ba;
+    --armature-graph-learning: #199d78;
+    --armature-graph-structure: #ff9caf;
+    --armature-graph-outcomes: #dbbc33;
+    --armature-graph-notes: #8e8f92;
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --armature-ground: #1f2125;
+  --armature-surface: #27292e;
+  --armature-ink: #f7f6f3;
+  --armature-ink-muted: #a9a8a4;
+  --armature-rule: #3a3c42;
+  --armature-rule-strong: #6a6b6e;
+  --armature-control: #808185;
+  --armature-accent: #68c1e6;
+  --armature-accent-hover: #8ed2f0;
+  --armature-accent-ink: #1f2125;
+  --armature-selected: #293740;
+  --armature-danger: #f07f77;
+  --armature-ok: #243c22;
+  --armature-ok-ink: #b6e7b0;
+  --armature-ok-text: #81ce79;
+  --armature-warn: #4f3815;
+  --armature-warn-ink: #fadb90;
+  --armature-warn-text: #eebc4a;
+  --armature-bad: #f28881;
+  --armature-bad-ink: #1f2125;
+  --armature-bad-text: #f07f77;
+  --armature-neutral: #3a3c42;
+  --armature-neutral-ink: #d4d4d8;
+  --armature-neutral-text: #a9a8a4;
+  --armature-graph-needs: #da7134;
+  --armature-graph-objectives: #53b1ff;
+  --armature-graph-assessment: #9e80ba;
+  --armature-graph-learning: #199d78;
+  --armature-graph-structure: #ff9caf;
+  --armature-graph-outcomes: #dbbc33;
+  --armature-graph-notes: #8e8f92;
+}

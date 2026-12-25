@@ -1,6 +1,6 @@
 # armature-ui
 
-The shared design system for Armature and every related tool Amos makes: how they look, and later the colors and components as code. Documentation only so far.
+The shared design system for Armature and every related tool Amos makes: how they look, the colors and type as code, and later the components.
 
 ## Where this repo's instructions live
 
@@ -20,26 +20,32 @@ The shared design system for Armature and every related tool Amos makes: how the
 ## Repository map
 
 - `DESIGN.md`: the system. The opening block is the values, in the format of `google-labs-code/design.md`; the prose says how to use them, what is decided and what is open.
+- `css/tokens.css`: the values as CSS variables, `--armature-*`. Generated and committed: never edited by hand.
+- `css/theme.css`: written by hand. shadcn's names on our values, Tailwind's utilities, the `dark:` rule and the base styles. Its opening comment has the reasons.
+- `scripts/build-tokens.mjs`: writes `tokens.css` from `DESIGN.md`'s opening block; `--check` for CI.
+- `test/tokens.test.mjs`: the two agree, the contrast `DESIGN.md` states is true, text is readable in both themes, every token is in the theme, Tailwind compiles it.
+- `.github/workflows/ci.yml`: CI.
 - `docs/plan.md`: the steps, where each tool stands, and the work this makes elsewhere.
 - `README.md`: what the repository is, for a person arriving.
 
 ## Build and test
 
-- No code yet, so no package manager and no build. No formatter is configured: never run one.
+- pnpm 10.28.0, Node 22 or later (24 in CI). No formatter is configured: never run one.
+- `pnpm build` writes `css/tokens.css`; run it after any change to `DESIGN.md`'s opening block and commit the result with the change. `pnpm check:build` fails when it is stale. `pnpm test` runs the tests.
 - `npx -y @google/design.md@latest lint DESIGN.md` reports no errors. Warnings about unused colors are expected.
 
 ## CI
 
-None yet. It comes with the first code (`docs/plan.md`, step 2).
+`.github/workflows/ci.yml`, on pull requests and pushes to `main`: `check` runs the drift check and the tests. Its runs on `main`: `gh run list --workflow ci.yml --branch main`.
 
 ## Branches and commits
 
 - Branches: `docs/<topic>`, `feat/<topic>`, `fix/<topic>`, `chore/<topic>`.
-- Commit scopes: `design` for `DESIGN.md`. `docs`, `ci` and `chore` otherwise take none, except the session close's `docs(.claude)`.
+- Commit scopes: `design` for `DESIGN.md`, `tokens` for `css/` and its script. `docs`, `ci` and `chore` otherwise take none, except the session close's `docs(.claude)`.
 
 ## Documents that follow a change
 
-- A value or a rule: `DESIGN.md`, in its opening block and its prose alike, with the draft number raised.
+- A value or a rule: `DESIGN.md`, in its opening block and its prose alike, with the draft number raised, and `css/tokens.css` by `pnpm build`. A new token also goes into `css/theme.css`; a test fails until it does.
 - A decision by Amos: a dated row in `DESIGN.md`, Decisions. The question it settles leaves Open questions, and its number is not used again.
 - A step finished, or a tool moved over: `docs/plan.md`, and `README.md`'s State.
 

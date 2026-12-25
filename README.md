@@ -2,11 +2,13 @@
 
 The shared design system for Armature and the tools built with it: Armature Desktop, the viewer, Quiver, CoQui, and every related tool Amos makes. Private.
 
-**State:** documentation only. The colors and type as code, and the shared components, come next (`docs/plan.md`). No tool uses this repository yet.
+**State:** the design, and its colors, type and corners as code. The shared components come next (`docs/plan.md`). No tool uses this repository yet.
 
 | Path | What it is |
 |---|---|
 | `DESIGN.md` | The system itself: colors, type, layout, components, the graph's palette, the decisions made and the questions still open. Its opening block holds the values in a form tools can read |
+| `css/theme.css` | What a tool with Tailwind 4 and shadcn/ui imports |
+| `css/tokens.css` | The values alone, as CSS variables. Written from `DESIGN.md` by a script |
 | `docs/plan.md` | What is built in what order, and what each tool needs to move over |
 | `CLAUDE.md` | How Claude works in this repository |
 
@@ -14,13 +16,22 @@ The shared design system for Armature and the tools built with it: Armature Desk
 
 Each choice is marked **[Decided]**, **[Proposed]** or **[Open n]**. Only what is decided is settled. A proposed choice stands only if Amos agrees.
 
-## Checking it
+## Using it in a tool
 
-```sh
-npx -y @google/design.md@latest lint DESIGN.md
+```css
+@import 'tailwindcss';
+@import '@armature/ui/theme.css';
 ```
 
-It should report no errors. Its warnings are about colors that no component in the opening block uses yet.
+Its opening comment says what it adds. The theme follows the computer's setting; a `light` or `dark` class on any element settles it for what is inside. The tool loads the Geist fonts itself.
+
+## Changing a value
+
+1. Change it in `DESIGN.md`'s opening block, and in the text wherever it is stated.
+2. `pnpm build` rewrites `css/tokens.css`.
+3. `pnpm test` checks that the two agree, that the contrast `DESIGN.md` states is true, and that text stays readable in both themes.
+
+`npx -y @google/design.md@latest lint DESIGN.md` checks the format. It should report no errors. Its warnings are about colors that no component in the opening block uses yet.
 
 ## What does not belong here
 
