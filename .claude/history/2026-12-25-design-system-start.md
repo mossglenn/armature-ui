@@ -31,3 +31,5 @@
 
 - All in `DESIGN.md`, Decisions, dated 12-24 and 12-25-2026, each with its reason.
 - How the tools get the shared code, and that this repository becomes public: `docs/plan.md`.
+
+> **Note (12-25-2026):** PR #4 was merged later the same night, with Amos's decision to show the components in Storybook (`docs/plan.md`, step 3).
