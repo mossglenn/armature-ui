@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Armature apps
-description: The shared visual system for Armature's working software. Draft 11, 12-25-2026.
+description: The shared visual system for Armature's working software. Draft 12, 12-25-2026.
 colors:
   primary: "#0A7798"
   light:
@@ -199,11 +199,11 @@ This file is the shared visual system for Armature's working software: Armature 
 ### Principles
 
 1. **Neutral frame, meaningful color.** Graphite and Paper are the frame. Color marks an action, a selection, a status or a kind of information, and is never ornament. **[Proposed, after `BRAND.md`, Core Colors]**
-2. **One thing leads.** Each screen has one largest element, and it is the person's content, never the app's name or a tool. **[Proposed]**
+2. **One thing leads.** Each screen has one largest element, and it is the person's content, never the app's name or a tool. **[Decided: Amos, 12-25-2026]**
 3. **Structure is information.** A line, a column or a label says something about the design, or it goes. **[Decided: site `DESIGN.md`, principle 3]**
 4. **What a person wrote, and what the record knows.** Geist for the first, Geist Mono for the second. **[Decided: `BRAND.md`, Typefaces]**
 5. **Flat faces.** No gradients, shadows or glows. **[Decided: brand `README.md`, Look]**
-6. **Say it once.** A repeated warning or label becomes one count, with a quiet mark at each place. **[Proposed]**
+6. **Say it once.** A repeated warning or label becomes one count, with a quiet mark at each place. **[Decided: Amos, 12-25-2026]**
 
 ## Colors
 
@@ -211,7 +211,7 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 
 ### Interface palette
 
-**Themes.** Armature Desktop, the viewer and Quiver have a light and a dark theme, and follow the computer's setting. CoQui is light until it moves to this system. **[Decided: Amos, 12-25-2026]**
+**Themes.** Armature Desktop, the viewer and Quiver have a light and a dark theme, and follow the computer's setting. CoQui is light until it moves to this system. The dark values are as drawn on Quiver's item editor. **[Decided: Amos, 12-25-2026]**
 
 | Token | Use | Status |
 |---|---|---|
@@ -222,7 +222,7 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 | `rule` | Hairlines between things | Decided on the site |
 | `rule-strong` | Pane dividers, guides that must be seen | Decided on the site |
 | `control` | The border of an input or a secondary button | Proposed |
-| `accent` | Links, primary buttons, the focus ring | Decided (Amos, 12-25-2026); its dark value is Proposed |
+| `accent` | Links, primary buttons, the focus ring | Decided (Amos, 12-25-2026) |
 | `selected` | The fill of the selected row | Decided (Amos, 12-24-2026) |
 | `danger` | The text of a destructive action; an error message | Proposed |
 | `ok`, `warn`, `bad`, `neutral`, each with its `-ink` | A filled status, always with its shape and word | Decided (Amos, 12-25-2026) |
@@ -254,13 +254,13 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 
 **Rules**
 
-- **No accent-colored text on a selected row.** It is 4.05:1 there, below the 4.5:1 minimum. Links and buttons go in the record, not in its row. **[Proposed]**
+- **No accent-colored text on a selected row.** It is 4.05:1 there, below the 4.5:1 minimum. Links and buttons go in the record, not in its row. **[Decided: Amos, 12-25-2026]**
 - **Interface colors come first; the graph's palette is built from them.** The order is: neutrals and the accent, then status colors, then an expanded palette for the graph. **[Decided: Amos, 12-24-2026]**
 - **A color in the graph is not reserved.** It may appear elsewhere, where its place says what it means. The graph does not limit the choice of an interface color. **[Decided: Amos, 12-24-2026]**
 - **Inside the graph,** the palette has its own job: telling many kinds of information apart, for every reader, on its own ground. Those tests apply within the graph only. **[Proposed]**
 - **A status always has its shape and its word,** filled or as text: a check (`ok`), an open circle (`warn`), a cross (`bad`), a dash (`neutral`). With red-green color blindness the three text colors are nearly the same (a CIEDE2000 difference of 7 or less in the light theme), so color alone never carries a status. **[Decided: Amos, 12-25-2026]**
 - **Never use a pale fill as text.** It is unreadable on Paper. Text uses the `-text` value. **[Proposed]**
-- **A status color means the same thing everywhere,** in the graph and out of it. **[Proposed]**
+- **A status color means the same thing everywhere,** in the graph and out of it. **[Decided: Amos, 12-25-2026]**
 - **Until the viewer is changed,** it keeps the hues and grounds in `visual-language.md`. **[Proposed]**
 - **Color never carries meaning alone.** A tone has its word; a hue has its glyph and name. **[Decided]**
 
@@ -288,7 +288,7 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 
 Geist for text and Geist Mono for the record's own values: commits, identifiers, versions. Both are bundled with the app, since Armature Desktop's security policy blocks remote fonts. Red Hat Display exists only as the drawn wordmark and is never typed. **[Decided: `BRAND.md`]**
 
-The families are decided. The app sizes below are **[Proposed]**; `content` is the site's `body` step.
+The families are decided. So are `body`, `body-strong`, `meta` and `mono` below **[Decided: Amos, 12-25-2026]**. The three larger sizes are **[Proposed]**; `content` is the site's `body` step.
 
 | Style | Size / line, weight | Use |
 |---|---|---|
@@ -309,15 +309,15 @@ The families are decided. The app sizes below are **[Proposed]**; `content` is t
 
 ## Layout
 
-**Spacing** is 4, 8, 12, 16, 24, 32 and 48 px: the site's scale, without its largest steps. 8 inside a group, 16 between groups, 24 between sections, and 24 to 40 around the working pane. **[Proposed]**
+**Spacing** is 4, 8, 12, 16, 24, 32 and 48 px: the site's scale, without its largest steps. 8 inside a group, 16 between groups, 24 between sections, and 24 to 40 around the working pane. **[Decided: Amos, 12-25-2026]**
 
-**Panes.** The person sizes them by dragging the divider, and the app remembers. A pane never opens, closes or moves by itself: the app says why it would help and offers a button. **[Decided in CoQui (D-36, D-49) and Quiver; Proposed as shared]**
+**Panes.** The person sizes them by dragging the divider, and the app remembers. A pane never opens, closes or moves by itself: the app says why it would help and offers a button. **[Decided in CoQui (D-36, D-49) and Quiver; shared: Amos, 12-25-2026]**
 
-**The app bar** is Graphite in both themes, 48 px tall: the tool's name, the workspace, the views, then actions in `ink-muted`. It is the app's version of the site's Graphite bench. **[Proposed: found missing when the Quiver screen was built from this file]**
+**The app bar** is Graphite in both themes, 48 px tall: the tool's name, the workspace, the views, then actions in `ink-muted`. It is the app's version of the site's Graphite bench. **[Decided: Amos, 12-25-2026]**
 
 ### The three pages
 
-Every screen starts from one of these. **[Proposed]**
+Every screen starts from one of these. **[Decided: Amos, 12-25-2026]**
 
 **1. List and record.** Quiver's bank, Desktop's workspaces.
 
@@ -331,8 +331,8 @@ Every screen starts from one of these. **[Proposed]**
 
 - Text the learner sees is in `content`; fields about it are in `body` below.
 - Boxes go around things a person types into, not around groups. Groups are separated by space or a `rule`.
-- **One part is open for editing at a time.** It shows its boxes, a 2 px `accent` line on its left, and a Done button. The other parts read as plain text, each with a quiet Edit button. **[Decided for an item's options: Amos, 12-25-2026; Proposed for the stem and other parts]**
-- Moving, removing and marking a part correct are offered only while it is open. **[Proposed]**
+- **One part is open for editing at a time.** It shows its boxes, a 2 px `accent` line on its left, and a Done button. The other parts read as plain text, each with a quiet Edit button. **[Decided: Amos, 12-25-2026]**
+- Moving, removing and marking a part correct are offered only while it is open. **[Decided: Amos, 12-25-2026]**
 - A menu that is always live, such as an item's status, keeps its border and chevron at rest.
 - Tools such as the drafter are buttons that open, never a panel above the content.
 - *Leads:* the content being edited.
@@ -341,12 +341,12 @@ Every screen starts from one of these. **[Proposed]**
 
 - One question at a time, in a fixed place, with its answer controls beside it.
 - The two sides being compared have equal weight. The app never styles one as the right choice.
-- Controls that make or change a judgment are at least 44 px tall. **[Decided in CoQui (D-33); Proposed as shared]**
+- Controls that make or change a judgment are at least 44 px tall. **[Decided in CoQui (D-33); shared: Amos, 12-25-2026]**
 - *Leads:* the question.
 
 **The viewer's graph** is its own page type, governed by `visual-language.md`.
 
-**Narrow windows.** Panes fold away in a set order, the reasoning pane first and the list second; the record always stays. Armature Desktop's window can be as small as 640 by 480 px. **[Proposed]**
+**Narrow windows.** Panes fold away in a set order, the reasoning pane first and the list second; the record always stays. Armature Desktop's window can be as small as 640 by 480 px. **[Decided: Amos, 12-25-2026]**
 
 ## Elevation & Depth
 
@@ -378,7 +378,7 @@ In apps, the same face marks the same boundary: a 12 px strip between the workin
 
 ## Voice & Content Strategy
 
-`BRAND.md` (Voice) and `@armature/vocabulary` rule the words. **[Decided]** Four habits from the apps are worth sharing **[Proposed as shared; each is in force in the app named]**:
+`BRAND.md` (Voice) and `@armature/vocabulary` rule the words. **[Decided]** Four habits from the apps are worth sharing **[Decided: Amos, 12-25-2026; each is already in force in the app named]**:
 
 - **Say where the work is:** on this computer, on the instance, or in its parent. (Quiver)
 - **Each action says in a plain sentence what happens and what leaves the computer.** (Quiver)
@@ -389,7 +389,7 @@ Write a type or status as words: "Multiple choice", "In review". Never the code'
 
 ## Components
 
-Built on shadcn/ui with Radix, which CoQui already uses, in the Nova style. shadcn's names map to these tokens, so its components take the look without editing: **[Proposed]**
+Built on shadcn/ui with Radix, which CoQui already uses, in the Nova style. shadcn's names map to these tokens, so its components take the look without editing: **[Decided: Amos, 12-25-2026; the Nova style and the mapping are Proposed]**
 
 | shadcn | Here |
 |---|---|
@@ -406,12 +406,12 @@ Built on shadcn/ui with Radix, which CoQui already uses, in the Nova style. shad
 shadcn's `accent` means a hover fill, not this file's accent. Do not map one to the other.
 
 - **Buttons.** 32 px tall. One primary per pane at most, and none is fine. The rest are secondary (`surface`, `control` border) or quiet (text only). A destructive button is `danger` text with a border, never filled, until its confirming step.
-- **Fields.** Every field has a visible label in `meta` above it, unless the section's heading already names it. A control that can do nothing now, such as "move up" on the first option, is disabled in `rule-strong`. **[Proposed]**
+- **Fields.** Every field has a visible label in `meta` above it, unless the section's heading already names it. A control that can do nothing now, such as "move up" on the first option, is disabled in `rule-strong`. **[Decided: Amos, 12-25-2026]**
 - **Focus.** A 2 px `accent` ring, offset, on everything a keyboard reaches.
 - **List row.** Two lines: the name in `body`, then `meta`, with the status as colored text, never filled. Selected: the `selected` fill, the name in `body-strong`, and `aria-current`.
 - **Status chip.** The visual language's tones and words: Approved, Affirmed and Current are `ok`; Draft, In review, Open and Stale are `warn`; Declined is `bad`; the rest are `neutral`. It has two forms: as text in lists and tables, "Approved" included, and filled on the open record. **[Decided: Amos, 12-25-2026]**
-- **Something missing,** such as a distractor's purpose: a dashed `control` border around a short prompt, plus one count at the section's heading. Not the hatch, which marks where the reasoning is, not where it is absent. **[Proposed]**
-- **Work not yet committed or sent.** Words and a shape in `ink`, never a color: a solid dot and "Not committed yet" for an edit on this computer, an up arrow and "Not sent yet" for a commit that has not left it. It shows on the record's row and in the line that says where the work is. **[Decided: Amos, 12-25-2026; the shapes and "Not sent yet" are Proposed]**
+- **Something not filled in,** such as a distractor's purpose: quiet words in `ink-muted` with a small dashed square before them, "No stated purpose", and one count with the same square at the section's heading. The empty field itself shows when the part is opened. The square means empty, not wrong: it is never amber, and a real problem says what is wrong in words. **[Decided: Amos, 12-25-2026, who asked for the glyph; the dashed square itself is Proposed]**
+- **Work not yet committed or sent.** Words and a shape in `ink`, never a color: a solid dot and "Not committed yet" for an edit on this computer, an up arrow and "Not sent yet" for a commit that has not left it. It shows on the record's row and in the line that says where the work is. **[Decided: Amos, 12-25-2026]**
 - **Notice.** One sentence and at most one action, on `ground` with a `rule` border. Color only for a problem.
 - **Dialog.** Focus moves in, Escape closes it, and focus returns where it was. Use Radix's; do not hand-build.
 - **Icons.** Lucide, 16 px, in `ink` or `ink-muted`, beside a word unless the meaning is universal. An icon alone has an accessible name.
@@ -461,6 +461,16 @@ None now. Questions 1 to 9 are settled and under Decisions. The next is number 1
 | 12-25-2026 | Work not yet committed or sent is marked with words and a shape, not amber | Amber already means Draft or In review, and one color should not mean two things |
 | 12-25-2026 | Desktop, the viewer and Quiver get a dark theme now; CoQui when it moves over | Desktop and the viewer already follow the computer's setting, and Quiver has dark values it never uses |
 | 12-25-2026 | In an editor, one option is open at a time and the rest read as plain text | Quiver's item editor showed about a dozen boxes at once. This is calmer and reads like the item a learner sees, at the cost of one more click |
+| 12-25-2026 | The dark theme is used as drawn, with `#68C1E6` as its accent | Seen on Quiver's whole item editor. The light accent is too dim to read on Graphite |
+| 12-25-2026 | Every part of an item opens the way an option does, the stem included, and the move and remove buttons show only on the open part | One habit to learn, and the item reads as a learner sees it |
+| 12-25-2026 | Unfinished work is marked with a dot or an arrow, and its words | Easier to spot in a list than words alone |
+| 12-25-2026 | The app's ordinary text is 14 px, with 13 px for details | Close to most desktop software, and fits more on screen |
+| 12-25-2026 | The app bar is Graphite in both themes | It ties the tools to the website |
+| 12-25-2026 | Something not filled in is marked with quiet words and a glyph, not a dashed button on every gap | A button on each gap put several on one screen. Amos added the glyph so that the words are not missed |
+| 12-25-2026 | In a narrow window the reasoning folds first, then the list | A person can still move between records |
+| 12-25-2026 | The shared components are built on shadcn/ui with Radix | CoQui uses it now. Menus, dialogs and keyboard behavior come tested, and the code is ours to change. It replaces the handwritten components in Quiver and Desktop |
+| 12-25-2026 | Tools install the shared code from this repository, which becomes public once it holds code | Armature is public, so nobody else could build it if its screens needed a private repository. The documents are checked for anything private first |
+| 12-25-2026 | The smaller proposals are accepted together: one thing leads, three page types, one count for a repeated warning, the open part's line and Done button, the spacing steps, panes that never move by themselves, visible labels, no accent text on a selected row, one meaning for a status color, 44 px for judgment controls, and the four habits of wording | They describe what the drawings already show |
 
 ## Sources
 
