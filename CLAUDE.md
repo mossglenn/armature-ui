@@ -26,6 +26,7 @@ The shared design system for Armature and every related tool Amos makes: how the
 - `test/tokens.test.mjs`: the two agree, the contrast `DESIGN.md` states is true, text is readable in both themes, every token is in the theme, Tailwind compiles it.
 - `.github/workflows/ci.yml`: CI.
 - `docs/plan.md`: the steps, where each tool stands, and the work this makes elsewhere.
+- `docs/drawings/`: the approved screens as pictures; its `README.md` says what each shows.
 - `README.md`: what the repository is, for a person arriving.
 
 ## Build and test

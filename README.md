@@ -10,6 +10,7 @@ The shared design system for Armature and the tools built with it: Armature Desk
 | `css/theme.css` | What a tool with Tailwind 4 and shadcn/ui imports |
 | `css/tokens.css` | The values alone, as CSS variables. Written from `DESIGN.md` by a script |
 | `docs/plan.md` | What is built in what order, and what each tool needs to move over |
+| `docs/drawings/` | The approved screens, as pictures |
 | `CLAUDE.md` | How Claude works in this repository |
 
 ## Reading `DESIGN.md`
