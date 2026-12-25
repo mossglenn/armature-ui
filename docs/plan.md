@@ -19,7 +19,7 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 
 ## Steps
 
-1. **Settle the design.** The open questions are answered (12-25-2026). The proposed choices in `DESIGN.md` remain.
+1. **Settle the design.** The open questions are answered (12-25-2026). So are the choices that shape every tool. About ten small ones in `DESIGN.md` are still marked [Proposed]; none holds up step 2.
 2. **The values as code.** One CSS file with the light and dark values, written from `DESIGN.md` so the two cannot disagree, and a check that fails when they do.
 3. **The first components.** Button, field, select, list row, status, notice and dialog, on shadcn/ui with Radix. Each is shown on its own page, in both themes, with an accessibility check.
 4. **One real screen.** Quiver's item editor, built from those components. What it shows to be wrong is corrected here first.
@@ -27,10 +27,14 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 6. **The viewer's graph,** with the six colors and the hatch. `docs/visual-language.md` in the Armature repository changes at the same time, since it still describes the eleven colors.
 7. **CoQui,** after its study.
 
-## Still to decide
+## How the tools get the shared code
 
-- **How a tool takes these files.** (a) As a package installed from this repository at a fixed commit, as Quiver already installs Armature's client. (b) As copied source, the way shadcn/ui works. *Recommended: a,* since copies are how Desktop and Quiver came to hold two sets. It needs one check first: this repository is private, so a public repository's CI could not install from it without a key. Armature Desktop and the viewer are in a public one.
-- **Whether this repository becomes public.** That would remove the key. Private for now (Amos, 12-25-2026).
+Decided 12-25-2026:
+
+- **As a package,** installed from this repository at a fixed commit, as Quiver already installs Armature's client. Copies are how Desktop and Quiver came to hold two sets.
+- **This repository becomes public once it holds code,** because Armature is public and nobody else could build its screens otherwise. Making it public waits for Amos's word at the time. Before that:
+  - read every document here, and the history, for anything private, such as the other private repositories, CoQui's study and work owed elsewhere;
+  - add a license.
 
 ## Work this makes in other repositories
 
