@@ -1,0 +1,194 @@
+/*
+ * The design system for a tool that uses Tailwind 4 and shadcn/ui. Import it
+ * once, right after Tailwind:
+ *
+ *   @import 'tailwindcss';
+ *   @import '@armature/ui/theme.css';
+ *
+ * It gives shadcn's names our values, so its components take the look without
+ * editing, and adds our own names as utilities: bg-ground, text-ink-muted,
+ * text-ok-text, rounded-control, text-meta. The values are tokens.css's, which
+ * is generated from DESIGN.md. This file is written by hand.
+ *
+ * shadcn's `accent` is a hover fill, not Armature's accent. Armature's accent
+ * is `primary` here (bg-primary, text-primary), and has no other utility, so
+ * the two cannot be confused.
+ *
+ * Geist is named but not shipped: the tool loads the fonts.
+ *
+ * tailwind-merge does not know text-meta and the other sizes, and drops one
+ * when a color follows it: a tool's `cn` has to register them.
+ */
+@import './tokens.css';
+
+/* `dark:` follows the same rule as the values: the computer's setting, unless
+   a .light or .dark class settles it. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+}
+
+/* shadcn's names. Set again on .light and .dark, since a variable that points
+   at another is worked out where it is set. */
+:root,
+.light,
+.dark {
+  --background: var(--armature-ground);
+  --foreground: var(--armature-ink);
+  --card: var(--armature-surface);
+  --card-foreground: var(--armature-ink);
+  --popover: var(--armature-surface);
+  --popover-foreground: var(--armature-ink);
+  --primary: var(--armature-accent);
+  --primary-foreground: var(--armature-accent-ink);
+  --secondary: var(--armature-selected);
+  --secondary-foreground: var(--armature-ink);
+  --muted: var(--armature-selected);
+  --muted-foreground: var(--armature-ink-muted);
+  --accent: var(--armature-selected);
+  --accent-foreground: var(--armature-ink);
+  --destructive: var(--armature-danger);
+  --border: var(--armature-rule);
+  --input: var(--armature-control);
+  --ring: var(--armature-accent);
+  --radius: var(--armature-radius-control);
+  --sidebar: var(--armature-ground);
+  --sidebar-foreground: var(--armature-ink);
+  --sidebar-primary: var(--armature-accent);
+  --sidebar-primary-foreground: var(--armature-accent-ink);
+  --sidebar-accent: var(--armature-selected);
+  --sidebar-accent-foreground: var(--armature-ink);
+  --sidebar-border: var(--armature-rule);
+  --sidebar-ring: var(--armature-accent);
+}
+
+@theme inline {
+  /* shadcn's utilities */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Ours */
+  --color-ground: var(--armature-ground);
+  --color-surface: var(--armature-surface);
+  --color-ink: var(--armature-ink);
+  --color-ink-muted: var(--armature-ink-muted);
+  --color-rule: var(--armature-rule);
+  --color-rule-strong: var(--armature-rule-strong);
+  --color-control: var(--armature-control);
+  --color-primary-hover: var(--armature-accent-hover);
+  --color-selected: var(--armature-selected);
+  --color-danger: var(--armature-danger);
+  --color-section: var(--armature-section);
+  --color-section-line: var(--armature-section-line);
+
+  /* Statuses: a fill, the ink on it, and the text form */
+  --color-ok: var(--armature-ok);
+  --color-ok-ink: var(--armature-ok-ink);
+  --color-ok-text: var(--armature-ok-text);
+  --color-warn: var(--armature-warn);
+  --color-warn-ink: var(--armature-warn-ink);
+  --color-warn-text: var(--armature-warn-text);
+  --color-bad: var(--armature-bad);
+  --color-bad-ink: var(--armature-bad-ink);
+  --color-bad-text: var(--armature-bad-text);
+  --color-neutral: var(--armature-neutral);
+  --color-neutral-ink: var(--armature-neutral-ink);
+  --color-neutral-text: var(--armature-neutral-text);
+
+  /* The graph's palette: record types in a drawing of the graph, nothing else */
+  --color-graph-needs: var(--armature-graph-needs);
+  --color-graph-objectives: var(--armature-graph-objectives);
+  --color-graph-assessment: var(--armature-graph-assessment);
+  --color-graph-learning: var(--armature-graph-learning);
+  --color-graph-structure: var(--armature-graph-structure);
+  --color-graph-outcomes: var(--armature-graph-outcomes);
+  --color-graph-notes: var(--armature-graph-notes);
+
+  --font-sans: var(--armature-font-text);
+  --font-mono: var(--armature-font-mono);
+
+  --text-record-title: var(--armature-text-record-title);
+  --text-record-title--line-height: var(--armature-text-record-title-line);
+  --text-record-title--font-weight: var(--armature-text-record-title-weight);
+  --text-record-title--letter-spacing: var(--armature-text-record-title-tracking);
+  --text-heading: var(--armature-text-heading);
+  --text-heading--line-height: var(--armature-text-heading-line);
+  --text-heading--font-weight: var(--armature-text-heading-weight);
+  --text-content: var(--armature-text-content);
+  --text-content--line-height: var(--armature-text-content-line);
+  --text-content--font-weight: var(--armature-text-content-weight);
+  --text-body: var(--armature-text-body);
+  --text-body--line-height: var(--armature-text-body-line);
+  --text-body--font-weight: var(--armature-text-body-weight);
+  --text-body-strong: var(--armature-text-body-strong);
+  --text-body-strong--line-height: var(--armature-text-body-strong-line);
+  --text-body-strong--font-weight: var(--armature-text-body-strong-weight);
+  --text-meta: var(--armature-text-meta);
+  --text-meta--line-height: var(--armature-text-meta-line);
+  --text-meta--font-weight: var(--armature-text-meta-weight);
+  --text-mono: var(--armature-text-mono);
+  --text-mono--line-height: var(--armature-text-mono-line);
+  --text-mono--font-weight: var(--armature-text-mono-weight);
+
+  /* shadcn's corner steps land on our three: chips, controls, panels */
+  --radius-sm: var(--armature-radius-chip);
+  --radius-md: var(--armature-radius-control);
+  --radius-lg: var(--armature-radius-control);
+  --radius-xl: var(--armature-radius-panel);
+  --radius-chip: var(--armature-radius-chip);
+  --radius-control: var(--armature-radius-control);
+  --radius-panel: var(--armature-radius-panel);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  :root,
+  .light,
+  .dark {
+    /* The browser's own radio buttons and checkboxes */
+    accent-color: var(--primary);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--armature-font-text);
+    font-size: var(--armature-text-body);
+    line-height: var(--armature-text-body-line);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

@@ -20,7 +20,7 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 ## Steps
 
 1. **Settle the design.** The open questions are answered (12-25-2026). So are the choices that shape every tool. About ten small ones in `DESIGN.md` are still marked [Proposed]; none holds up step 2.
-2. **The values as code.** One CSS file with the light and dark values, written from `DESIGN.md` so the two cannot disagree, and a check that fails when they do.
+2. **The values as code.** Built 12-25-2026: `css/tokens.css`, written from `DESIGN.md`, and `css/theme.css`, which gives shadcn's names those values. The tests fail when the two disagree. Tried in a throwaway copy of Quiver, in both themes: panes, text, borders and links took the look at once. Its status labels keep their old colors, which are written into its own code.
 3. **The first components.** Button, field, select, list row, status, notice and dialog, on shadcn/ui with Radix. Each is shown on its own page, in both themes, with an accessibility check.
 4. **One real screen.** Quiver's item editor, built from those components. What it shows to be wrong is corrected here first.
 5. **Armature Desktop and the rest of Quiver.**
