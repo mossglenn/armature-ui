@@ -1,8 +1,8 @@
 import { ChevronDown } from 'lucide-react';
 import { Select as Radix } from 'radix-ui';
-import { cn } from './cn.ts';
-import { Field, controlBox, type FieldProps } from './field.tsx';
-import { StatusShape, TONE_FILL, TONE_TEXT, type Tone } from './status.tsx';
+import { cn } from './cn';
+import { Field, controlBox, type FieldProps } from './field';
+import { StatusShape, TONE_FILL, TONE_TEXT, type Tone } from './status';
 
 export type SelectOption<Value extends string = string> = {
   value: Value;

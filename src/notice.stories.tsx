@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
-import { Notice } from './notice.tsx';
+import { Notice } from './notice';
 
 const meta = {
   title: 'Notice',

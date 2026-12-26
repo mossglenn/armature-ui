@@ -15,7 +15,7 @@ The shared design system for Armature and every related tool Amos makes: how the
 
 ## The repo
 
-`mossglenn/armature-ui` on GitHub, under the MIT license. Public, or about to be (`docs/plan.md`), so nothing private goes into a file, a commit message or a pull request. It calls no hub. The design and its decisions are `DESIGN.md`; the order of work is `docs/plan.md`. Read `DESIGN.md` at the start of any session that changes how something looks.
+`mossglenn/armature-ui` on GitHub, under the MIT license. It is public, so nothing private goes into a file, a commit message or a pull request. It calls no hub. The design and its decisions are `DESIGN.md`; the order of work is `docs/plan.md`. Read `DESIGN.md` at the start of any session that changes how something looks.
 
 ## Repository map
 
@@ -39,7 +39,7 @@ The shared design system for Armature and every related tool Amos makes: how the
 
 - pnpm 10.28.0, Node 22 or later (24 in CI). No formatter is configured: never run one.
 - `pnpm build` writes `css/tokens.css`; run it after any change to `DESIGN.md`'s opening block and commit the result with the change. `pnpm check:build` fails when it is stale. `pnpm test` runs the tests.
-- `pnpm storybook` shows the components at `localhost:6006`. `pnpm typecheck` checks the types.
+- `pnpm storybook` shows the components at `localhost:6006`. `pnpm typecheck` checks the types, as strictly as the strictest tool does: a tool type-checks our source with its own settings, so a looser setting here would let a fault through to it. For the same reason, one file in `src/` imports another without `.ts` or `.tsx`.
 - `pnpm test:stories` runs every story in a browser, in both themes, and fails on an accessibility problem. It needs `pnpm exec playwright install chromium` once, or `BROWSER_CHANNEL=chrome` to use the computer's own Chrome. `TEST_BROWSER=webkit` or `TEST_BROWSER=firefox` runs it in that one, once installed the same way.
 - `npx -y @google/design.md@latest lint DESIGN.md` reports no errors. Warnings about unused colors are expected.
 

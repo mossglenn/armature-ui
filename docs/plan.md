@@ -23,7 +23,7 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 |---|---|
 | 1. Settle the design | Done 12-25-2026 |
 | 2. The values as code | Done 12-25-2026 (PR #3) |
-| 3. The first components | Done 12-26-2026, apart from Safari and a screen reader, not yet tried |
+| 3. The first components | Done 12-26-2026. Amos tried them in Safari; a screen reader has not been tried |
 | 4. One real screen: Quiver's item editor | **Next** |
 | 5. The rest of Quiver, and Armature Desktop | After 4 |
 | 6. The viewer's graph | After 3; does not wait for 4 or 5 |
@@ -89,7 +89,7 @@ After its study. A redesign, since it has its own typefaces, backgrounds and two
 Decided 12-25-2026:
 
 - **As a package,** installed from this repository at a fixed commit, as Quiver already installs Armature's client. Copies are how Desktop and Quiver came to hold two sets.
-- **This repository becomes public now that it holds code,** because Armature is public and nobody else could build its screens otherwise. Settled 12-26-2026:
+- **This repository is public,** since 12-26-2026, because Armature is public and nobody else could build its screens otherwise. Before that:
   - every document, drawing and pull request was read, and the history searched, for anything private, and nothing had to be removed;
   - the license is MIT, the same as Armature's (decided: Amos);
   - the mentions of CoQui's study and the working notes for Claude stay as they are (decided: Amos). Armature's own public repository has both.

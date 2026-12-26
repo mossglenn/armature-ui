@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { cn } from './cn.ts';
-import { Mark, Status, type Tone, type WorkMark } from './status.tsx';
+import { cn } from './cn';
+import { Mark, Status, type Tone, type WorkMark } from './status';
 
 export type ListProps = {
   /** What it is a list of, for screen readers: "Items". */

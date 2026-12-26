@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
-import { Mark, Status, type Tone } from './status.tsx';
+import { Mark, Status, type Tone } from './status';
 
 const EVERY: [Tone, string][] = [
   ['ok', 'Approved'],

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from 'lucide-react';
 import { expect, fn, userEvent } from 'storybook/test';
-import { Button, IconButton } from './button.tsx';
+import { Button, IconButton } from './button';
 
 const meta = {
   title: 'Button',

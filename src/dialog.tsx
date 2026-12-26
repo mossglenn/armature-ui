@@ -1,6 +1,6 @@
 import type { ReactElement, ReactNode, RefObject } from 'react';
 import { AlertDialog as RadixAlert, Dialog as Radix } from 'radix-ui';
-import { Button } from './button.tsx';
+import { Button } from './button';
 
 // Graphite over the page: `ink` in the light theme, `ground` in the dark, where
 // it has to be stronger to show at all. No animation: DESIGN.md has nothing move.

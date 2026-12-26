@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
-import { List, ListRow, type ListRowProps } from './list.tsx';
+import { List, ListRow, type ListRowProps } from './list';
 
 const APPROVED = { tone: 'ok', label: 'Approved' } as const;
 const ITEMS: ListRowProps[] = [
