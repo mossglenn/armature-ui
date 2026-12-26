@@ -5,6 +5,7 @@ import { Field, controlBox, type FieldProps } from './field';
 import { StatusShape, TONE_FILL, TONE_TEXT, type Tone } from './status';
 
 export type SelectOption<Value extends string = string> = {
+  /** Can be empty, for a choice of none. */
   value: Value;
   /** The word a person reads: "In review", never the code's InReview. */
   label: string;
@@ -22,6 +23,11 @@ export type SelectProps<Value extends string = string> = FieldProps & {
   disabled?: boolean;
   id?: string;
 };
+
+// Radix keeps '' for "nothing chosen" and throws on an option that has it, so
+// each value goes to Radix with a mark in front and comes back without it.
+const toRadix = (value: string) => `=${value}`;
+const fromRadix = (value: string) => value.slice(1);
 
 /*
  * A choice from a list, on Radix's select, which brings the keyboard: arrows,
@@ -51,7 +57,14 @@ export function Select<Value extends string>({
     <Field {...{ label, labelHidden, error, className, id }}>
       {(control) => (
         // '' and not undefined: Radix would otherwise start to keep the value itself.
-        <Radix.Root value={value ?? ''} onValueChange={(next) => onValueChange(next as Value)} disabled={disabled}>
+        <Radix.Root
+          value={chosen ? toRadix(chosen.value) : ''}
+          onValueChange={(next) => {
+            // Radix can say '' by itself, inside a form. No person chose that.
+            if (next !== '') onValueChange(fromRadix(next) as Value);
+          }}
+          disabled={disabled}
+        >
           <Radix.Trigger
             {...control}
             data-slot="select"
@@ -81,7 +94,7 @@ export function Select<Value extends string>({
                 {options.map((option) => (
                   <Radix.Item
                     key={option.value}
-                    value={option.value}
+                    value={toRadix(option.value)}
                     disabled={option.disabled}
                     className={cn(
                       'relative flex min-h-8 items-center gap-1.5 rounded-control py-1.5 pr-3 pl-3 text-body outline-none select-none',
