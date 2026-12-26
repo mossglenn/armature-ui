@@ -66,7 +66,7 @@ Also in this step, and built with the button: Geist and Geist Mono shipped with 
 
 **Done when** each has a page showing every state in both themes, passes an accessibility check in CI, works by keyboard, and Amos has looked at them. No tool uses them before that.
 
-**Shown in Storybook** (decided: Amos, 12-25-2026), as CoQui does. Each component has a story for each state, with a switch between the light and dark themes. As built, to match CoQui: Storybook 10 (11 is out; both move together), here on Vite since this repository has no Next.js; its accessibility check; and its Vitest add-on, which runs every story in a real browser in CI, in both themes, and fails on an accessibility problem. CoQui's stories can then move over with it in step 7.
+**Shown in Storybook** (decided: Amos, 12-25-2026), as CoQui does. Each component has a story for each state, with a switch between the light and dark themes. As built, to match CoQui: Storybook 10 (11 is out; both move together), here on Vite since this repository has no Next.js; its accessibility check; and its Vitest add-on, which runs every story in CI in Chromium, Firefox and WebKit, in both themes, and fails on an accessibility problem. CoQui's stories can then move over with it in step 7.
 
 ### 4. One real screen
 
