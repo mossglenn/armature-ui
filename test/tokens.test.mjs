@@ -74,6 +74,8 @@ for (const theme of THEMES) {
       ['accent', 'surface'],
       ['accent-ink', 'accent'],
       ['accent-ink', 'accent-hover'],
+      ['accent-ink', 'danger'],
+      ['accent-ink', 'danger-hover'],
       ...['ok', 'warn', 'bad', 'neutral'].map((name) => [`${name}-ink`, name]),
     ];
     for (const [name, on] of pairs) {

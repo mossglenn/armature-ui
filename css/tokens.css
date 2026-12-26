@@ -57,6 +57,7 @@
   --armature-accent-ink: #f7f6f3;
   --armature-selected: #dbe7e8;
   --armature-danger: #b91c1c;
+  --armature-danger-hover: #8a1414;
   --armature-ok: #d0f4cc;
   --armature-ok-ink: #224e1e;
   --armature-ok-text: #2d7226;
@@ -93,6 +94,7 @@
     --armature-accent-ink: #1f2125;
     --armature-selected: #293740;
     --armature-danger: #f07f77;
+    --armature-danger-hover: #f5a09a;
     --armature-ok: #243c22;
     --armature-ok-ink: #b6e7b0;
     --armature-ok-text: #81ce79;
@@ -129,6 +131,7 @@
   --armature-accent-ink: #1f2125;
   --armature-selected: #293740;
   --armature-danger: #f07f77;
+  --armature-danger-hover: #f5a09a;
   --armature-ok: #243c22;
   --armature-ok-ink: #b6e7b0;
   --armature-ok-text: #81ce79;

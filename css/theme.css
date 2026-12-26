@@ -111,6 +111,7 @@
   --color-primary-hover: var(--armature-accent-hover);
   --color-selected: var(--armature-selected);
   --color-danger: var(--armature-danger);
+  --color-danger-hover: var(--armature-danger-hover);
   --color-section: var(--armature-section);
   --color-section-line: var(--armature-section-line);
 
