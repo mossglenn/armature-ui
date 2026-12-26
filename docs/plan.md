@@ -23,7 +23,7 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 |---|---|
 | 1. Settle the design | Done 12-25-2026 |
 | 2. The values as code | Done 12-25-2026 (PR #3) |
-| 3. The first components | **Under way:** the button is built and reviewed (12-26-2026); the field and the menu are next |
+| 3. The first components | **Under way:** the button is built and reviewed (12-26-2026); the field and the menu are built and reviewed (12-26-2026); the status, the list row and the checkbox are next |
 | 4. One real screen: Quiver's item editor | After 3 |
 | 5. The rest of Quiver, and Armature Desktop | After 4 |
 | 6. The viewer's graph | After 3; does not wait for 4 or 5 |
@@ -41,13 +41,14 @@ Tried in a throwaway copy of Quiver, in both themes: panes, text, borders, links
 
 ### 3. The first components
 
-On shadcn/ui with Radix (decided). Seven to begin with, chosen because the item editor needs them:
+On shadcn/ui with Radix (decided). Eight to begin with, chosen because the item editor needs them:
 
 | Component | What it has to do |
 |---|---|
 | Button | Primary, secondary, quiet and destructive; an icon alone, with a name for screen readers |
 | Field | A visible label, one line or several, a message when something is wrong |
 | Menu | A choice from a list, and the item's status, which shows its color and shape |
+| Checkbox | A box with its label, both of which can be pressed (added 12-26-2026) |
 | List row | The name, then a quiet second line with the status as text; selected; not committed yet |
 | Status | Filled and as text, always with its shape and word; the marks for not committed, not sent and not filled in |
 | Notice | One sentence and at most one action |
@@ -60,6 +61,8 @@ Also in this step, and built with the button: Geist and Geist Mono shipped with 
 - **Our names for the kinds** (`primary`, `secondary`, `quiet`, `destructive`), not shadcn's (`default`, `outline`, `ghost`). shadcn's `secondary` is a filled button and ours is an outlined one. The cost: a shadcn component copied in later has its button names changed by hand, and TypeScript points to each one.
 - **The package ships its source,** as Armature's client does for CoQui and Quiver. A Next.js tool lists it in `transpilePackages`.
 - **The filled destructive button,** for a confirming step, comes with the dialog, its only use.
+
+**The checkbox was added to the first seven** (decided: Amos, 12-26-2026), because Quiver's editor has one, "This is the correct answer". It is built with the status and the list row.
 
 **Done when** each has a page showing every state in both themes, passes an accessibility check in CI, works by keyboard, and Amos has looked at them. No tool uses them before that.
 
