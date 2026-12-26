@@ -1,4 +1,5 @@
-# check: css/tokens.css is what DESIGN.md says, and the tests.
+# check: css/tokens.css is what DESIGN.md says, the types, and the tests.
+# stories: every story in a real browser, in each theme, with its accessibility check.
 name: CI
 
 on:
@@ -22,4 +23,29 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:build
+      - run: pnpm typecheck
       - run: pnpm test
+
+  stories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The browser is cached by the lockfile, which pins Playwright. What it
+      # needs from the system is not in the cache, so that is installed either way.
+      - uses: actions/cache@v6
+        id: playwright
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm exec playwright install --with-deps chromium
+        if: steps.playwright.outputs.cache-hit != 'true'
+      - run: pnpm exec playwright install-deps chromium
+        if: steps.playwright.outputs.cache-hit == 'true'
+      - run: pnpm test:stories
