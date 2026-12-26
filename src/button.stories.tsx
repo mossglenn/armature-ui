@@ -34,8 +34,11 @@ export const Secondary: Story = {};
 /** Text alone, for an action repeated down a page, such as Edit on each part. */
 export const Quiet: Story = { args: { variant: 'quiet', children: 'Edit' } };
 
-/** Asks for something to be removed. The step that confirms it comes with the dialog. */
+/** Asks for something to be removed. A dialog confirms it. */
 export const Destructive: Story = { args: { variant: 'destructive', children: 'Remove item…' } };
+
+/** The step that confirms a removal. RemoveDialog has it; nothing else should. */
+export const DestructiveConfirm: Story = { args: { variant: 'destructive-confirm', children: 'Remove' } };
 
 export const WithIcon: Story = {
   args: {

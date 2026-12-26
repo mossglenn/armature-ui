@@ -4,7 +4,7 @@ import { Slot } from 'radix-ui';
 import { cn } from './cn.ts';
 
 /*
- * shadcn/ui's button (radix-nova), with our four kinds in place of its six.
+ * shadcn/ui's button (radix-nova), with our own kinds in place of its six.
  *
  * What was taken out, and why:
  * - Its own focus ring: theme.css draws one ring on everything a keyboard
@@ -33,6 +33,9 @@ export const buttonVariants = cva(
         quiet: 'text-ink-muted hover:bg-selected hover:text-ink disabled:bg-transparent disabled:text-rule-strong',
         destructive:
           'border-control bg-surface text-danger hover:bg-selected disabled:border-rule disabled:bg-transparent',
+        // For the step that confirms, in RemoveDialog, and nowhere else.
+        'destructive-confirm':
+          'bg-danger text-primary-foreground hover:bg-danger-hover disabled:border-rule disabled:bg-transparent',
       },
       shape: {
         text: 'px-3',
