@@ -28,13 +28,17 @@ jobs:
 
   stories:
     name: stories (${{ matrix.browser }})
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       # One browser's failure does not hide another's.
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        include:
+          - { browser: chromium, os: ubuntu-24.04 }
+          - { browser: firefox, os: ubuntu-24.04 }
+          # On a Mac, as Quiver and Armature Desktop are.
+          - { browser: webkit, os: macos-15 }
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -48,7 +52,9 @@ jobs:
       - uses: actions/cache@v6
         id: playwright
         with:
-          path: ~/.cache/ms-playwright
+          path: |
+            ~/.cache/ms-playwright
+            ~/Library/Caches/ms-playwright
           key: playwright-${{ matrix.browser }}-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
         if: steps.playwright.outputs.cache-hit != 'true'
