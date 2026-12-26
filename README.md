@@ -2,7 +2,7 @@
 
 The shared design system for Armature and the tools built with it: Armature Desktop, the viewer, Quiver, CoQui, and every related tool Amos makes. Private.
 
-**State:** the design, and its colors, type and corners as code. The button, field, menu, status, list row and checkbox are built; the notice and the dialog follow (`docs/plan.md`). No tool uses this repository yet.
+**State:** the design, and its colors, type and corners as code. The first eight components are built. Quiver's item editor comes next, as the first screen made from them (`docs/plan.md`). No tool uses this repository yet.
 
 | Path | What it is |
 |---|---|

@@ -23,8 +23,8 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 |---|---|
 | 1. Settle the design | Done 12-25-2026 |
 | 2. The values as code | Done 12-25-2026 (PR #3) |
-| 3. The first components | **Under way:** the button is built and reviewed (12-26-2026); the field and the menu are built and reviewed (12-26-2026); so are the status, the list row and the checkbox; the notice and the dialog are left |
-| 4. One real screen: Quiver's item editor | After 3 |
+| 3. The first components | Done 12-26-2026, apart from Safari and a screen reader, not yet tried |
+| 4. One real screen: Quiver's item editor | **Next** |
 | 5. The rest of Quiver, and Armature Desktop | After 4 |
 | 6. The viewer's graph | After 3; does not wait for 4 or 5 |
 | 7. CoQui | After its study (decided) |
@@ -56,11 +56,11 @@ On shadcn/ui with Radix (decided). Eight to begin with, chosen because the item 
 
 Also in this step, and built with the button: Geist and Geist Mono shipped with the package (`css/fonts.css`), and a `cn` helper that knows our text sizes, since `tailwind-merge` otherwise drops one when a color follows it.
 
-**The button comes first, alone,** because the rest copy its patterns. The first two are decided (Amos, 12-26-2026), the third proposed:
+**The button comes first, alone,** because the rest copy its patterns. The first two are decided (Amos, 12-26-2026):
 
 - **Our names for the kinds** (`primary`, `secondary`, `quiet`, `destructive`), not shadcn's (`default`, `outline`, `ghost`). shadcn's `secondary` is a filled button and ours is an outlined one. The cost: a shadcn component copied in later has its button names changed by hand, and TypeScript points to each one.
 - **The package ships its source,** as Armature's client does for CoQui and Quiver. A Next.js tool lists it in `transpilePackages`.
-- **The filled destructive button,** for a confirming step, comes with the dialog, its only use.
+- **The filled destructive button,** for a confirming step, came with the dialog, its only use.
 
 **The checkbox was added to the first seven** (decided: Amos, 12-26-2026), because Quiver's editor has one, "This is the correct answer". It is built with the status and the list row.
 
