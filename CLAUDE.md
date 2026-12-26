@@ -45,7 +45,7 @@ The shared design system for Armature and every related tool Amos makes: how the
 
 ## CI
 
-`.github/workflows/ci.yml`, on pull requests and pushes to `main`: `check` runs the drift check, the types and the tests; `stories` runs every story in both themes, once each in Chromium, Firefox and WebKit. WebKit is Safari's engine, but not Safari. Its runs on `main`: `gh run list --workflow ci.yml --branch main`.
+`.github/workflows/ci.yml`, on pull requests and pushes to `main`: `check` runs the drift check, the types and the tests; `stories` runs every story in both themes, once each in Chromium, Firefox and WebKit, the last on macOS. WebKit is Safari's engine, but not Safari. Its runs on `main`: `gh run list --workflow ci.yml --branch main`.
 
 ## Branches and commits
 
