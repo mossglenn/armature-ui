@@ -1,6 +1,6 @@
-import { Button } from './button.tsx';
-import { cn } from './cn.ts';
-import { StatusShape } from './status.tsx';
+import { Button } from './button';
+import { cn } from './cn';
+import { StatusShape } from './status';
 
 export type NoticeProps = {
   /** One sentence. */

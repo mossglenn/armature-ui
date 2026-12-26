@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
-import { TextArea, TextField } from './field.tsx';
+import { TextArea, TextField } from './field';
 
 const meta = {
   title: 'Field',

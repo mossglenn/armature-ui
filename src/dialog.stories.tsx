@@ -2,9 +2,9 @@ import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Trash2 } from 'lucide-react';
 import { expect, fn, screen, userEvent, waitFor } from 'storybook/test';
-import { Button, IconButton } from './button.tsx';
-import { Dialog, DialogClose, RemoveDialog } from './dialog.tsx';
-import { TextField } from './field.tsx';
+import { Button, IconButton } from './button';
+import { Dialog, DialogClose, RemoveDialog } from './dialog';
+import { TextField } from './field';
 
 const onSave = fn();
 const meta = {

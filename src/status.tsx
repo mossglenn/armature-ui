@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cn } from './cn.ts';
+import { cn } from './cn';
 
 /** What a status says, in the visual language's four tones. */
 export type Tone = 'ok' | 'warn' | 'bad' | 'neutral';

@@ -1,7 +1,7 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cva } from 'class-variance-authority';
-import { cn } from './cn.ts';
-import { StatusShape } from './status.tsx';
+import { cn } from './cn';
+import { StatusShape } from './status';
 
 /*
  * What every field has: a label, the control, and a message when something is

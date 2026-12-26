@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
-import { cn } from './cn.ts';
+import { cn } from './cn';
 
 /*
  * shadcn/ui's button (radix-nova), with our own kinds in place of its six.
