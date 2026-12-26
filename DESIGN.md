@@ -379,7 +379,7 @@ Every screen starts from one of these. **[Decided: Amos, 12-25-2026]**
 
 ## Elevation & Depth
 
-None. A menu or dialog sits on `surface` with a `rule-strong` border. A dialog also dims the page behind it with Graphite at 40%. **[Flat is Decided; the dialog is Proposed]**
+None. A menu or dialog sits on `surface` with a `rule-strong` border. A dialog also dims the page behind it with Graphite, at 40% in the light theme and 70% in the dark, where the page is Graphite already and 40% hardly shows. **[Decided; the dimming: Amos, 12-26-2026]**
 
 shadcn's default components carry shadows. Remove them in the shared component, once, not per screen.
 
@@ -458,7 +458,11 @@ shadcn's `accent` means a hover fill, not this file's accent. Do not map one to 
 - **Something not filled in,** such as a distractor's purpose: quiet words in `ink-muted` with a small dashed square before them, "No stated purpose", and one count with the same square at the section's heading. The empty field itself shows when the part is opened. The square means empty, not wrong: it is never amber, and a real problem says what is wrong in words. **[Decided: Amos, 12-25-2026, who asked for the glyph; the dashed square, 12-26-2026]**
 - **Work not yet committed or sent.** Words and a shape in `ink`, never a color: a solid dot and "Not committed yet" for an edit on this computer, an up arrow and "Not sent yet" for a commit that has not left it. It shows on the record's row and in the line that says where the work is. **[Decided: Amos, 12-25-2026]**
 - **Notice.** One sentence and at most one action, on `ground` with a `rule` border. Color only for a problem.
+  - **A problem** has a `danger` border and the cross in `danger`. Its sentence stays in `ink`. **[Decided: Amos, 12-26-2026]**
 - **Dialog.** Focus moves in, Escape closes it, and focus returns where it was. Use Radix's; do not hand-build.
+  - **Only a button or Escape closes it.** Pressing the dimmed page does nothing, so typed text is not lost by a slip. **[Decided: Amos, 12-26-2026]**
+  - **Up to 480 px wide,** with its buttons at the lower right, the action last. **[Proposed]**
+  - **Removing something has its own dialog.** It says what goes and what stays, starts on Cancel, and has the one filled `danger` button. **[Decided: Amos, 12-26-2026]**
 - **Icons.** Lucide, 16 px, in `ink` or `ink-muted`, beside a word unless the meaning is universal. An icon alone has an accessible name.
 - **Record glyphs** come from the viewer's set, so a record looks the same everywhere.
 
@@ -530,6 +534,11 @@ None now. Questions 1 to 9 are settled and under Decisions. The next is number 1
 | 12-26-2026 | Every list row is a stop for the Tab key, with no arrow keys for now | Simple and predictable, but slow in a long list. To be looked at again in step 4 of the plan, with a real item bank |
 | 12-26-2026 | The checkbox is drawn by us over the browser's own | Its border matches a field's in both themes, and the keyboard and forms work as usual |
 | 12-26-2026 | The mark for something not filled in is the dashed square | Amos asked for a mark on 12-25 and has now seen this one in place |
+| 12-26-2026 | The confirming button's color under the pointer is `#8A1414`, and `#F5A09A` in the dark theme | About the step the accent takes, with easy contrast. It is close to Declined's red, but a button in a dialog is not mistaken for a label with a cross |
+| 12-26-2026 | Pressing the page behind a dialog does not close it | A slip cannot lose typed text. The cost is that some people expect it to work |
+| 12-26-2026 | Removing something has its own dialog, which has to say what goes and what stays, and starts on Cancel | The rule in Voice is kept by the code, and a stray Enter removes nothing |
+| 12-26-2026 | The page behind a dialog dims by 40% in the light theme and 70% in the dark | The dimming color is the dark theme's own background, so 40% hardly shows there |
+| 12-26-2026 | A problem notice has a red border and the cross, and its sentence stays in `ink` | A notice can be longer than a field's error, and is easier to read this way |
 
 ## Sources
 
