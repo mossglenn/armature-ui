@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Armature apps
-description: The shared visual system for Armature's working software. Draft 15, 12-26-2026.
+description: The shared visual system for Armature's working software. Draft 16, 12-26-2026.
 colors:
   primary: "#0A7798"
   light:
@@ -17,6 +17,7 @@ colors:
     accent-ink: "#F7F6F3"
     selected: "#DBE7E8"
     danger: "#B91C1C"
+    danger-hover: "#8A1414"
     ok: "#D0F4CC"
     ok-ink: "#224E1E"
     ok-text: "#2D7226"
@@ -42,6 +43,7 @@ colors:
     accent-ink: "#1F2125"
     selected: "#293740"
     danger: "#F07F77"
+    danger-hover: "#F5A09A"
     ok: "#243C22"
     ok-ink: "#B6E7B0"
     ok-text: "#81CE79"
@@ -155,6 +157,16 @@ components:
   button-quiet-hover:
     backgroundColor: "{colors.light.selected}"
     textColor: "{colors.light.ink}"
+  button-danger-confirm:
+    backgroundColor: "{colors.light.danger}"
+    textColor: "{colors.light.accent-ink}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.control}"
+    height: 32px
+    padding: 12px
+  button-danger-confirm-hover:
+    backgroundColor: "{colors.light.danger-hover}"
+    textColor: "{colors.light.accent-ink}"
   button-danger:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.danger}"
@@ -236,7 +248,8 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 | `control` | The border of an input or a secondary button | Proposed |
 | `accent` | Links, primary buttons, the focus ring | Decided (Amos, 12-25-2026) |
 | `selected` | The fill of the selected row | Decided (Amos, 12-24-2026) |
-| `danger` | The text of a destructive action; an error message | Proposed |
+| `danger` | The text of a destructive action; an error message; the fill of a confirming button, with `accent-ink` on it | Proposed |
+| `danger-hover` | That button under the pointer, and nothing else | Decided (Amos, 12-26-2026) |
 | `ok`, `warn`, `bad`, `neutral`, each with its `-ink` | A filled status, always with its shape and word | Decided (Amos, 12-25-2026) |
 | `ok-text`, `warn-text`, `bad-text`, `neutral-text` | A status as text, always with its shape and word. `bad-text` is `danger`; `neutral-text` is `ink-muted` | Decided (Amos, 12-25-2026) |
 | `section`, `section-line` | The section cut, in charcoal, and nothing else. The graph hatches in its own colors | Decided (the site; in apps, Amos, 12-24-2026) |
@@ -255,6 +268,8 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 | `accent-ink` on `accent` (a button) | 4.73 | 7.95 |
 | `ink` on `selected` | 12.75 | 11.33 |
 | `ink-muted` on `selected` | 5.13 | 5.15 |
+| `accent-ink` on `danger` (a confirming button) | 5.99 | 6.15 |
+| `accent-ink` on `danger-hover` | 8.87 | 7.97 |
 | `control` on `ground` | 3.60 | 4.14 |
 | `control` on `surface` | 3.90 | 3.74 |
 | `danger` and `bad-text` on `ground` | 5.99 | 6.15 |
@@ -263,6 +278,8 @@ There are two palettes, and they are kept apart. The **interface palette** (grou
 | `ok-text` on `selected` | 4.68 | 6.44 |
 | `warn-text` on `selected` | 4.72 | 6.96 |
 | `bad-text` on `selected` | 5.12 | 4.67 |
+
+**`danger-hover`, measured.** It is 9.5 from `danger` in the light theme and 8.1 in the dark (CIEDE2000), about the step the accent takes (8.5 and 5.4). It is close to the red that fills Declined: 5.1 and 5.9, and 4.4 at the least with red-green color blindness. The two do not stand in for each other, since one is a button in a dialog and the other a label with its cross.
 
 **Rules**
 
