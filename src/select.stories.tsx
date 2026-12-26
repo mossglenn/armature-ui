@@ -102,6 +102,25 @@ export const LongName: Story = {
   },
 };
 
+/** A choice of none, such as an item with no level. Its value can be empty. */
+export const NoneAsAChoice: Story = {
+  args: { options: [{ value: '', label: 'No Bloom’s level' }, ...LEVELS], value: '' },
+  play: async ({ canvas, args }) => {
+    const select = canvas.getByRole('combobox');
+    await expect(select).toHaveTextContent('No Bloom’s level');
+    await userEvent.click(select);
+    await expect(await screen.findByRole('option', { name: 'No Bloom’s level' })).toHaveAttribute('aria-selected', 'true');
+    await userEvent.click(screen.getByRole('option', { name: 'Apply' }));
+    await expect(args.onValueChange).toHaveBeenLastCalledWith('Apply');
+    await waitFor(() => expect(select).toHaveFocus());
+    // And back to none.
+    await userEvent.click(select);
+    await userEvent.click(await screen.findByRole('option', { name: 'No Bloom’s level' }));
+    await expect(args.onValueChange).toHaveBeenLastCalledWith('');
+    await expect(select).toHaveTextContent('No Bloom’s level');
+  },
+};
+
 export const NothingChosen: Story = {
   args: { value: undefined, placeholder: 'Choose a level' },
   play: async ({ canvas }) => {
