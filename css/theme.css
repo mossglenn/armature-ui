@@ -14,12 +14,15 @@
  * is `primary` here (bg-primary, text-primary), and has no other utility, so
  * the two cannot be confused.
  *
- * Geist is named but not shipped: the tool loads the fonts.
+ * Geist is in fonts.css, a separate import.
  *
  * tailwind-merge does not know text-meta and the other sizes, and drops one
- * when a color follows it: a tool's `cn` has to register them.
+ * when a color follows it. The package's `cn` does know them: use that one.
  */
 @import './tokens.css';
+
+/* Tailwind skips node_modules, so it is told to read the components' classes. */
+@source '../src';
 
 /* `dark:` follows the same rule as the values: the computer's setting, unless
    a .light or .dark class settles it. */
