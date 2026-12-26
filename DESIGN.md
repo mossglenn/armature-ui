@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Armature apps
-description: The shared visual system for Armature's working software. Draft 14, 12-26-2026.
+description: The shared visual system for Armature's working software. Draft 15, 12-26-2026.
 colors:
   primary: "#0A7798"
   light:
@@ -433,8 +433,12 @@ shadcn's `accent` means a hover fill, not this file's accent. Do not map one to 
   - **Under the pointer,** a filled menu's border goes to `ink`, and its fill stays the status's. **[Decided: Amos, 12-26-2026]**
 - **Focus.** A 2 px `accent` ring, offset, on everything a keyboard reaches.
 - **List row.** Two lines: the name in `body`, then `meta`, with the status as colored text, never filled. Selected: the `selected` fill, the name in `body-strong`, and `aria-current`.
+  - **Under the pointer** a row turns `surface`, not the `selected` fill a button takes, so that two rows never look selected. **[Decided: Amos, 12-26-2026]**
+  - **A long name wraps** and is never cut short. **[Decided: Amos, 12-26-2026]**
+  - **Each row is a stop for the Tab key.** Arrow keys are left until a real item bank shows that they are needed. **[Decided: Amos, 12-26-2026]**
+- **Checkbox.** Drawn by us over the browser's own, so its border matches a field's in both themes. **[Decided: Amos, 12-26-2026]** 16 px with 4 px corners and a `control` border; `accent` with a check when on. Its label is beside it in `body`, and pressing either one changes it. **[Proposed]**
 - **Status chip.** The visual language's tones and words: Approved, Affirmed and Current are `ok`; Draft, In review, Open and Stale are `warn`; Declined is `bad`; the rest are `neutral`. It has two forms: as text in lists and tables, "Approved" included, and filled on the open record. **[Decided: Amos, 12-25-2026]**
-- **Something not filled in,** such as a distractor's purpose: quiet words in `ink-muted` with a small dashed square before them, "No stated purpose", and one count with the same square at the section's heading. The empty field itself shows when the part is opened. The square means empty, not wrong: it is never amber, and a real problem says what is wrong in words. **[Decided: Amos, 12-25-2026, who asked for the glyph; the dashed square itself is Proposed]**
+- **Something not filled in,** such as a distractor's purpose: quiet words in `ink-muted` with a small dashed square before them, "No stated purpose", and one count with the same square at the section's heading. The empty field itself shows when the part is opened. The square means empty, not wrong: it is never amber, and a real problem says what is wrong in words. **[Decided: Amos, 12-25-2026, who asked for the glyph; the dashed square, 12-26-2026]**
 - **Work not yet committed or sent.** Words and a shape in `ink`, never a color: a solid dot and "Not committed yet" for an edit on this computer, an up arrow and "Not sent yet" for a commit that has not left it. It shows on the record's row and in the line that says where the work is. **[Decided: Amos, 12-25-2026]**
 - **Notice.** One sentence and at most one action, on `ground` with a `rule` border. Color only for a problem.
 - **Dialog.** Focus moves in, Escape closes it, and focus returns where it was. Use Radix's; do not hand-build.
@@ -504,6 +508,11 @@ None now. Questions 1 to 9 are settled and under Decisions. The next is number 1
 | 12-26-2026 | A status menu is filled when closed and lists its statuses as text. Under the pointer only its border changes | It follows the rule for the open record and for lists, and the status's color never shifts |
 | 12-26-2026 | An error is a `danger` border and a sentence with the cross | It does not depend on color. The cross is the one Declined has |
 | 12-26-2026 | Read only is its own state, apart from disabled | Disabled text is too faint to read comfortably |
+| 12-26-2026 | A list row under the pointer turns `surface`, not the selected tint | Two rows would look selected at once. The cost is a faint hover in the dark theme. Buttons keep the tint |
+| 12-26-2026 | A long name in a list wraps and is never cut short | Item names often differ only at the end. The cost is rows of different heights |
+| 12-26-2026 | Every list row is a stop for the Tab key, with no arrow keys for now | Simple and predictable, but slow in a long list. To be looked at again in step 4 of the plan, with a real item bank |
+| 12-26-2026 | The checkbox is drawn by us over the browser's own | Its border matches a field's in both themes, and the keyboard and forms work as usual |
+| 12-26-2026 | The mark for something not filled in is the dashed square | Amos asked for a mark on 12-25 and has now seen this one in place |
 
 ## Sources
 
