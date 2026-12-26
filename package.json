@@ -37,6 +37,7 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "lucide-react": "^1.96.0",
     "radix-ui": "^1.10.0",
     "tailwind-merge": "^3.7.3"
   },
@@ -51,7 +52,6 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "@vitest/browser-playwright": "5.1.2",
-    "lucide-react": "1.96.0",
     "playwright": "1.66.1",
     "react": "19.2.9",
     "react-dom": "19.2.9",
