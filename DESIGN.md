@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Armature apps
-description: The shared visual system for Armature's working software. Draft 13, 12-26-2026.
+description: The shared visual system for Armature's working software. Draft 14, 12-26-2026.
 colors:
   primary: "#0A7798"
   light:
@@ -424,6 +424,13 @@ shadcn's `accent` means a hover fill, not this file's accent. Do not map one to 
   - **A button is secondary unless the code says otherwise,** so that a primary one is always a choice. **[Decided: Amos, 12-26-2026]**
   - **An icon alone** is a 32 px square, quiet unless said otherwise, and its name shows when the pointer rests on it. **[Proposed]**
 - **Fields.** Every field has a visible label in `meta` above it, unless the section's heading already names it. A control that can do nothing now, such as "move up" on the first option, is disabled in `rule-strong`. **[Decided: Amos, 12-25-2026]**
+  - **Height.** 32 px for one line in `body`, and 40 px in `content`, for words a learner will read. **[Proposed]**
+  - **Something wrong** is said in words under the field, in `danger` with the cross, and the border turns `danger`. **[Decided: Amos, 12-26-2026]**
+  - **Read only** keeps its text in `ink` and quiets its border to `rule`, so it can still be read. Use it, not disabled, for a value a person needs to see. **[Decided: Amos, 12-26-2026]**
+- **Menu.** A choice from a list, 32 px tall, in `body`, with the same border as a field. Its list is on `surface` with a `rule-strong` border and 8 px corners.
+  - **A status menu** is filled when closed, since it is on the open record, and its list shows each status as text with its shape. **[Decided: Amos, 12-26-2026]**
+  - **The option chosen** has a 2 px `accent` line on its left and `body-strong`. Not a check, because a check means Approved. **[Decided: Amos, 12-26-2026]**
+  - **Under the pointer,** a filled menu's border goes to `ink`, and its fill stays the status's. **[Decided: Amos, 12-26-2026]**
 - **Focus.** A 2 px `accent` ring, offset, on everything a keyboard reaches.
 - **List row.** Two lines: the name in `body`, then `meta`, with the status as colored text, never filled. Selected: the `selected` fill, the name in `body-strong`, and `aria-current`.
 - **Status chip.** The visual language's tones and words: Approved, Affirmed and Current are `ok`; Draft, In review, Open and Stale are `warn`; Declined is `bad`; the rest are `neutral`. It has two forms: as text in lists and tables, "Approved" included, and filled on the open record. **[Decided: Amos, 12-25-2026]**
@@ -493,6 +500,10 @@ None now. Questions 1 to 9 are settled and under Decisions. The next is number 1
 | 12-26-2026 | A button is secondary unless the code says otherwise | A pane has one primary button at most, so it should be a deliberate choice |
 | 12-26-2026 | The components use our names for the kinds of button, not shadcn's | shadcn's `secondary` is filled and ours is outlined. A shadcn component copied in later has its button names changed by hand |
 | 12-26-2026 | The package ships its source, as Armature's client does | Nothing to build or keep in step. A Next.js tool adds one line to its configuration |
+| 12-26-2026 | The option chosen in a menu has the accent line and heavier text, not a check | A check already means Approved, so a chosen "Draft" would look approved. The cost is that a line is less familiar |
+| 12-26-2026 | A status menu is filled when closed and lists its statuses as text. Under the pointer only its border changes | It follows the rule for the open record and for lists, and the status's color never shifts |
+| 12-26-2026 | An error is a `danger` border and a sentence with the cross | It does not depend on color. The cross is the one Declined has |
+| 12-26-2026 | Read only is its own state, apart from disabled | Disabled text is too faint to read comfortably |
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 The shared design system for Armature and the tools built with it: Armature Desktop, the viewer, Quiver, CoQui, and every related tool Amos makes. Private.
 
-**State:** the design, and its colors, type and corners as code. The first component, the button, is built; six more follow (`docs/plan.md`). No tool uses this repository yet.
+**State:** the design, and its colors, type and corners as code. The button, the field and the menu are built; five more follow (`docs/plan.md`). No tool uses this repository yet.
 
 | Path | What it is |
 |---|---|
