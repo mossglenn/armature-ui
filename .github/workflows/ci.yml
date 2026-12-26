@@ -1,5 +1,5 @@
 # check: css/tokens.css is what DESIGN.md says, the types, and the tests.
-# stories: every story in a real browser, in each theme, with its accessibility check.
+# stories: every story in each browser and each theme, with its accessibility check.
 name: CI
 
 on:
@@ -27,8 +27,14 @@ jobs:
       - run: pnpm test
 
   stories:
+    name: stories (${{ matrix.browser }})
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    strategy:
+      # One browser's failure does not hide another's.
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -43,9 +49,11 @@ jobs:
         id: playwright
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-      - run: pnpm exec playwright install --with-deps chromium
+          key: playwright-${{ matrix.browser }}-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
         if: steps.playwright.outputs.cache-hit != 'true'
-      - run: pnpm exec playwright install-deps chromium
+      - run: pnpm exec playwright install-deps ${{ matrix.browser }}
         if: steps.playwright.outputs.cache-hit == 'true'
       - run: pnpm test:stories
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}

@@ -40,12 +40,12 @@ The shared design system for Armature and every related tool Amos makes: how the
 - pnpm 10.28.0, Node 22 or later (24 in CI). No formatter is configured: never run one.
 - `pnpm build` writes `css/tokens.css`; run it after any change to `DESIGN.md`'s opening block and commit the result with the change. `pnpm check:build` fails when it is stale. `pnpm test` runs the tests.
 - `pnpm storybook` shows the components at `localhost:6006`. `pnpm typecheck` checks the types.
-- `pnpm test:stories` runs every story in a browser, in both themes, and fails on an accessibility problem. It needs `pnpm exec playwright install chromium` once, or `BROWSER_CHANNEL=chrome` to use the computer's own Chrome.
+- `pnpm test:stories` runs every story in a browser, in both themes, and fails on an accessibility problem. It needs `pnpm exec playwright install chromium` once, or `BROWSER_CHANNEL=chrome` to use the computer's own Chrome. `TEST_BROWSER=webkit` or `TEST_BROWSER=firefox` runs it in that one, once installed the same way.
 - `npx -y @google/design.md@latest lint DESIGN.md` reports no errors. Warnings about unused colors are expected.
 
 ## CI
 
-`.github/workflows/ci.yml`, on pull requests and pushes to `main`: `check` runs the drift check, the types and the tests; `stories` runs every story in both themes. Its runs on `main`: `gh run list --workflow ci.yml --branch main`.
+`.github/workflows/ci.yml`, on pull requests and pushes to `main`: `check` runs the drift check, the types and the tests; `stories` runs every story in both themes, once each in Chromium, Firefox and WebKit. WebKit is Safari's engine, but not Safari. Its runs on `main`: `gh run list --workflow ci.yml --branch main`.
 
 ## Branches and commits
 
