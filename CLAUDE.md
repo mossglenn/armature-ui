@@ -1,6 +1,6 @@
 # armature-ui
 
-The shared design system for Armature and every related tool Amos makes: how they look, the colors and type as code, and later the components.
+The shared design system for Armature and every related tool Amos makes: how they look, the colors and type as code, and the components.
 
 ## Where this repo's instructions live
 
@@ -22,8 +22,13 @@ The shared design system for Armature and every related tool Amos makes: how the
 - `DESIGN.md`: the system. The opening block is the values, in the format of `google-labs-code/design.md`; the prose says how to use them, what is decided and what is open.
 - `css/tokens.css`: the values as CSS variables, `--armature-*`. Generated and committed: never edited by hand.
 - `css/theme.css`: written by hand. shadcn's names on our values, Tailwind's utilities, the `dark:` rule and the base styles. Its opening comment has the reasons.
+- `css/fonts.css`, `fonts/`: Geist and Geist Mono, bundled, with their license.
+- `src/`: the components, exported from `index.ts` and shipped as source. Each has its `.stories.tsx` beside it, which is its documentation and its test. `cn.ts` joins class names and knows our sizes.
+- `.storybook/`: Storybook, with a light and dark switch. `storybook.lock` is Storybook's own: never edited.
+- `vitest.config.ts`: runs every story as a test, in each theme.
 - `scripts/build-tokens.mjs`: writes `tokens.css` from `DESIGN.md`'s opening block; `--check` for CI.
 - `test/tokens.test.mjs`: the two agree, the contrast `DESIGN.md` states is true, text is readable in both themes, every token is in the theme, Tailwind compiles it.
+- `test/cn.test.mjs`: `cn` knows every size and corner in `theme.css`.
 - `.github/workflows/ci.yml`: CI.
 - `docs/plan.md`: the steps, where each tool stands, and the work this makes elsewhere.
 - `docs/drawings/`: the approved screens as pictures; its `README.md` says what each shows.
@@ -33,21 +38,24 @@ The shared design system for Armature and every related tool Amos makes: how the
 
 - pnpm 10.28.0, Node 22 or later (24 in CI). No formatter is configured: never run one.
 - `pnpm build` writes `css/tokens.css`; run it after any change to `DESIGN.md`'s opening block and commit the result with the change. `pnpm check:build` fails when it is stale. `pnpm test` runs the tests.
+- `pnpm storybook` shows the components at `localhost:6006`. `pnpm typecheck` checks the types.
+- `pnpm test:stories` runs every story in a browser, in both themes, and fails on an accessibility problem. It needs `pnpm exec playwright install chromium` once, or `BROWSER_CHANNEL=chrome` to use the computer's own Chrome.
 - `npx -y @google/design.md@latest lint DESIGN.md` reports no errors. Warnings about unused colors are expected.
 
 ## CI
 
-`.github/workflows/ci.yml`, on pull requests and pushes to `main`: `check` runs the drift check and the tests. Its runs on `main`: `gh run list --workflow ci.yml --branch main`.
+`.github/workflows/ci.yml`, on pull requests and pushes to `main`: `check` runs the drift check, the types and the tests; `stories` runs every story in both themes. Its runs on `main`: `gh run list --workflow ci.yml --branch main`.
 
 ## Branches and commits
 
 - Branches: `docs/<topic>`, `feat/<topic>`, `fix/<topic>`, `chore/<topic>`.
-- Commit scopes: `design` for `DESIGN.md`, `tokens` for `css/` and its script. `docs`, `ci` and `chore` otherwise take none, except the session close's `docs(.claude)`.
+- Commit scopes: `design` for `DESIGN.md`, `tokens` for `css/` and its script, `components` for `src/` and Storybook. `docs`, `ci` and `chore` otherwise take none, except the session close's `docs(.claude)`.
 
 ## Documents that follow a change
 
 - A value or a rule: `DESIGN.md`, in its opening block and its prose alike, with the draft number raised, and `css/tokens.css` by `pnpm build`. A new token also goes into `css/theme.css`; a test fails until it does.
 - A decision by Amos: a dated row in `DESIGN.md`, Decisions. The question it settles leaves Open questions, and its number is not used again.
+- A component added or changed: its story, for every state it has, and `DESIGN.md`, Components, when it settles something that file leaves open.
 - A step finished, or a tool moved over: `docs/plan.md`, and `README.md`'s State.
 
 ## Sessions
