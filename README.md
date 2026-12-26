@@ -2,13 +2,15 @@
 
 The shared design system for Armature and the tools built with it: Armature Desktop, the viewer, Quiver, CoQui, and every related tool Amos makes. Private.
 
-**State:** the design, and its colors, type and corners as code. The shared components come next (`docs/plan.md`). No tool uses this repository yet.
+**State:** the design, and its colors, type and corners as code. The first component, the button, is built; six more follow (`docs/plan.md`). No tool uses this repository yet.
 
 | Path | What it is |
 |---|---|
 | `DESIGN.md` | The system itself: colors, type, layout, components, the graph's palette, the decisions made and the questions still open. Its opening block holds the values in a form tools can read |
 | `css/theme.css` | What a tool with Tailwind 4 and shadcn/ui imports |
 | `css/tokens.css` | The values alone, as CSS variables. Written from `DESIGN.md` by a script |
+| `css/fonts.css` | Geist and Geist Mono, bundled |
+| `src/` | The components. `pnpm storybook` shows each one in every state |
 | `docs/plan.md` | What is built in what order, and what each tool needs to move over |
 | `docs/drawings/` | The approved screens, as pictures |
 | `CLAUDE.md` | How Claude works in this repository |
@@ -22,9 +24,14 @@ Each choice is marked **[Decided]**, **[Proposed]** or **[Open n]**. Only what i
 ```css
 @import 'tailwindcss';
 @import '@armature/ui/theme.css';
+@import '@armature/ui/fonts.css';
 ```
 
-Its opening comment says what it adds. The theme follows the computer's setting; a `light` or `dark` class on any element settles it for what is inside. The tool loads the Geist fonts itself.
+```tsx
+import { Button } from '@armature/ui';
+```
+
+Its opening comment says what it adds. The theme follows the computer's setting; a `light` or `dark` class on any element settles it for what is inside. A tool that loads Geist another way leaves out `fonts.css`. The components are shipped as source, so a Next.js tool lists `@armature/ui` in `transpilePackages`.
 
 ## Changing a value
 

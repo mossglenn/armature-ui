@@ -2,7 +2,7 @@
 
 What this repository will hold, in what order, and how each tool moves to it. The design itself is `DESIGN.md`. Its decisions are recorded there and not repeated here.
 
-The order and the contents of the steps are **proposed**, except where they say decided or done. Written and last changed 12-25-2026. What happened in each session is in `.claude/history/`.
+The order and the contents of the steps are **proposed**, except where they say decided or done. Written and last changed 12-26-2026. What happened in each session is in `.claude/history/`.
 
 ## Where each tool stands
 
@@ -23,7 +23,7 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 |---|---|
 | 1. Settle the design | Done 12-25-2026 |
 | 2. The values as code | Done 12-25-2026 (PR #3) |
-| 3. The first components | **Next** |
+| 3. The first components | **Under way:** the button is built and reviewed (12-26-2026); the field and the menu are next |
 | 4. One real screen: Quiver's item editor | After 3 |
 | 5. The rest of Quiver, and Armature Desktop | After 4 |
 | 6. The viewer's graph | After 3; does not wait for 4 or 5 |
@@ -53,11 +53,17 @@ On shadcn/ui with Radix (decided). Seven to begin with, chosen because the item 
 | Notice | One sentence and at most one action |
 | Dialog | Takes the focus, closes with Escape, and says what stays when something is removed |
 
-Also in this step: Geist and Geist Mono shipped with the package, and a `cn` helper that knows our text sizes, since `tailwind-merge` otherwise drops one when a color follows it.
+Also in this step, and built with the button: Geist and Geist Mono shipped with the package (`css/fonts.css`), and a `cn` helper that knows our text sizes, since `tailwind-merge` otherwise drops one when a color follows it.
+
+**The button comes first, alone,** because the rest copy its patterns. The first two are decided (Amos, 12-26-2026), the third proposed:
+
+- **Our names for the kinds** (`primary`, `secondary`, `quiet`, `destructive`), not shadcn's (`default`, `outline`, `ghost`). shadcn's `secondary` is a filled button and ours is an outlined one. The cost: a shadcn component copied in later has its button names changed by hand, and TypeScript points to each one.
+- **The package ships its source,** as Armature's client does for CoQui and Quiver. A Next.js tool lists it in `transpilePackages`.
+- **The filled destructive button,** for a confirming step, comes with the dialog, its only use.
 
 **Done when** each has a page showing every state in both themes, passes an accessibility check in CI, works by keyboard, and Amos has looked at them. No tool uses them before that.
 
-**Shown in Storybook** (decided: Amos, 12-25-2026), as CoQui does. Each component has a story for each state, with a switch between the light and dark themes. As proposed, to match CoQui: Storybook 10, here on Vite since this repository has no Next.js; its accessibility check; and its Vitest add-on, which runs every story in a real browser in CI and fails on an accessibility problem. CoQui's stories can then move over with it in step 7.
+**Shown in Storybook** (decided: Amos, 12-25-2026), as CoQui does. Each component has a story for each state, with a switch between the light and dark themes. As built, to match CoQui: Storybook 10 (11 is out; both move together), here on Vite since this repository has no Next.js; its accessibility check; and its Vitest add-on, which runs every story in a real browser in CI, in both themes, and fails on an accessibility problem. CoQui's stories can then move over with it in step 7.
 
 ### 4. One real screen
 

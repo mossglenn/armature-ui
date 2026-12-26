@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Armature apps
-description: The shared visual system for Armature's working software. Draft 12, 12-25-2026.
+description: The shared visual system for Armature's working software. Draft 13, 12-26-2026.
 colors:
   primary: "#0A7798"
   light:
@@ -143,6 +143,18 @@ components:
     rounded: "{rounded.control}"
     height: 32px
     padding: 12px
+  button-secondary-hover:
+    backgroundColor: "{colors.light.selected}"
+    textColor: "{colors.light.ink}"
+  button-quiet:
+    textColor: "{colors.light.ink-muted}"
+    typography: "{typography.body-strong}"
+    rounded: "{rounded.control}"
+    height: 32px
+    padding: 12px
+  button-quiet-hover:
+    backgroundColor: "{colors.light.selected}"
+    textColor: "{colors.light.ink}"
   button-danger:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.danger}"
@@ -406,6 +418,11 @@ Built on shadcn/ui with Radix, which CoQui already uses, in the Nova style. shad
 shadcn's `accent` means a hover fill, not this file's accent. Do not map one to the other.
 
 - **Buttons.** 32 px tall. One primary per pane at most, and none is fine. The rest are secondary (`surface`, `control` border) or quiet (text only). A destructive button is `danger` text with a border, never filled, until its confirming step.
+  - **Quiet** is in `ink-muted`, as drawn on Quiver's item editor. **[Proposed]**
+  - **Under the pointer,** the outlined and quiet kinds take the `selected` fill. **[Decided: Amos, 12-26-2026]** Primary takes `accent-hover`, quiet text goes to `ink`, and pressing adds nothing more. **[Proposed]**
+  - **Disabled,** every kind is `rule-strong` text with no fill, and a `rule` border where it had a fill or a border. A disabled primary button does not stay blue. **[Decided: Amos, 12-26-2026]**
+  - **A button is secondary unless the code says otherwise,** so that a primary one is always a choice. **[Decided: Amos, 12-26-2026]**
+  - **An icon alone** is a 32 px square, quiet unless said otherwise, and its name shows when the pointer rests on it. **[Proposed]**
 - **Fields.** Every field has a visible label in `meta` above it, unless the section's heading already names it. A control that can do nothing now, such as "move up" on the first option, is disabled in `rule-strong`. **[Decided: Amos, 12-25-2026]**
 - **Focus.** A 2 px `accent` ring, offset, on everything a keyboard reaches.
 - **List row.** Two lines: the name in `body`, then `meta`, with the status as colored text, never filled. Selected: the `selected` fill, the name in `body-strong`, and `aria-current`.
@@ -471,6 +488,11 @@ None now. Questions 1 to 9 are settled and under Decisions. The next is number 1
 | 12-25-2026 | The shared components are built on shadcn/ui with Radix | CoQui uses it now. Menus, dialogs and keyboard behavior come tested, and the code is ours to change. It replaces the handwritten components in Quiver and Desktop |
 | 12-25-2026 | Tools install the shared code from this repository, which becomes public once it holds code | Armature is public, so nobody else could build it if its screens needed a private repository. The documents are checked for anything private first |
 | 12-25-2026 | The smaller proposals are accepted together: one thing leads, three page types, one count for a repeated warning, the open part's line and Done button, the spacing steps, panes that never move by themselves, visible labels, no accent text on a selected row, one meaning for a status color, 44 px for judgment controls, and the four habits of wording | They describe what the drawings already show |
+| 12-26-2026 | A disabled button loses its fill, a primary one included | A faded blue would still draw the eye. The cost is that a disabled primary button looks like any other |
+| 12-26-2026 | Under the pointer, outlined and quiet buttons take the selected row's tint | It needs no new color. The cost is that hover and selection look alike |
+| 12-26-2026 | A button is secondary unless the code says otherwise | A pane has one primary button at most, so it should be a deliberate choice |
+| 12-26-2026 | The components use our names for the kinds of button, not shadcn's | shadcn's `secondary` is filled and ours is outlined. A shadcn component copied in later has its button names changed by hand |
+| 12-26-2026 | The package ships its source, as Armature's client does | Nothing to build or keep in step. A Next.js tool adds one line to its configuration |
 
 ## Sources
 
