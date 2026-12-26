@@ -1,6 +1,6 @@
 # armature-ui
 
-The shared design system for Armature and the tools built with it: Armature Desktop, the viewer, Quiver, CoQui, and every related tool Amos makes. Private.
+The shared design system for Armature and the tools built with it: Armature Desktop, the viewer, Quiver, CoQui, and every related tool Amos makes.
 
 **State:** the design, and its colors, type and corners as code. The first eight components are built. Quiver's item editor comes next, as the first screen made from them (`docs/plan.md`). No tool uses this repository yet.
 
@@ -46,3 +46,7 @@ Its opening comment says what it adds. The theme follows the computer's setting;
 - **The website's design.** It has its own `DESIGN.md` in `armature-site-dev`, and shares this one's colors and typefaces.
 - **The brand.** Strategy, voice and logo files are the brand guidelines'.
 - **A component only one tool needs.** It stays in that tool until a second one needs it.
+
+## License
+
+MIT, in `LICENSE`, the same as Armature. It covers the code, the documents and the drawings. The Geist fonts in `fonts/` are not ours: they are under the SIL Open Font License, in `fonts/LICENSE.txt`.

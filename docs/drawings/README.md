@@ -1,6 +1,6 @@
 # Drawings
 
-The screens Amos approved on 12-25-2026, as pictures to build from. `DESIGN.md` is the rule: where a picture and `DESIGN.md` differ, `DESIGN.md` is right. The drawings can be edited on his private [design canvas](https://claude.ai/artifact/QUT8Nfgkdx2ZScjJzRYaEn), which also holds the options he turned down.
+The screens Amos approved on 12-25-2026, as pictures to build from. `DESIGN.md` is the rule: where a picture and `DESIGN.md` differ, `DESIGN.md` is right. The drawings can be edited on his private [design canvas](https://claude.ai/artifact/QUT8Nfgkdx2ZScjJzRYaEn), which also holds the options he turned down. The link opens only for him.
 
 | Picture | What it shows |
 |---|---|
