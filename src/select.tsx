@@ -2,7 +2,7 @@ import { ChevronDown } from 'lucide-react';
 import { Select as Radix } from 'radix-ui';
 import { cn } from './cn.ts';
 import { Field, controlBox, type FieldProps } from './field.tsx';
-import { StatusShape, type Tone } from './status.tsx';
+import { StatusShape, TONE_FILL, TONE_TEXT, type Tone } from './status.tsx';
 
 export type SelectOption<Value extends string = string> = {
   value: Value;
@@ -21,20 +21,6 @@ export type SelectProps<Value extends string = string> = FieldProps & {
   placeholder?: string;
   disabled?: boolean;
   id?: string;
-};
-
-// On the open record a status is filled; in a list it is text.
-const FILL: Record<Tone, string> = {
-  ok: 'bg-ok text-ok-ink',
-  warn: 'bg-warn text-warn-ink',
-  bad: 'bg-bad text-bad-ink',
-  neutral: 'bg-neutral text-neutral-ink',
-};
-const TEXT: Record<Tone, string> = {
-  ok: 'text-ok-text',
-  warn: 'text-warn-text',
-  bad: 'text-bad-text',
-  neutral: 'text-neutral-text',
 };
 
 /*
@@ -72,7 +58,8 @@ export function Select<Value extends string>({
             className={cn(
               controlBox,
               'flex h-8 max-w-full items-center [&>span]:min-w-0 gap-2 self-start pr-2 pl-3 text-body select-none',
-              tone ? [FILL[tone], 'hover:border-ink'] : 'hover:bg-selected',
+              // On the open record a status is filled; in the list below it is text.
+              tone ? [TONE_FILL[tone], 'hover:border-ink'] : 'hover:bg-selected',
               !chosen && !disabled && 'text-ink-muted',
             )}
           >
@@ -100,7 +87,7 @@ export function Select<Value extends string>({
                       'relative flex min-h-8 items-center gap-1.5 rounded-control py-1.5 pr-3 pl-3 text-body outline-none select-none',
                       'data-highlighted:bg-selected data-[state=checked]:text-body-strong',
                       'data-[state=checked]:before:absolute data-[state=checked]:before:inset-y-1.5 data-[state=checked]:before:left-0 data-[state=checked]:before:w-0.5 data-[state=checked]:before:bg-primary',
-                      option.tone && TEXT[option.tone],
+                      option.tone && TONE_TEXT[option.tone],
                       'data-disabled:text-rule-strong',
                     )}
                   >
