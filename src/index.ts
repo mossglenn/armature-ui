@@ -3,5 +3,6 @@ export { Checkbox, type CheckboxProps } from './checkbox.tsx';
 export { cn } from './cn.ts';
 export { TextArea, TextField, type TextAreaProps, type TextFieldProps } from './field.tsx';
 export { List, ListRow, type ListProps, type ListRowProps } from './list.tsx';
+export { Notice, type NoticeProps } from './notice.tsx';
 export { Select, type SelectOption, type SelectProps } from './select.tsx';
 export { Mark, Status, type MarkProps, type StatusProps, type Tone, type WorkMark } from './status.tsx';
