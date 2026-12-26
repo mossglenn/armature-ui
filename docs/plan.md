@@ -89,9 +89,10 @@ After its study. A redesign, since it has its own typefaces, backgrounds and two
 Decided 12-25-2026:
 
 - **As a package,** installed from this repository at a fixed commit, as Quiver already installs Armature's client. Copies are how Desktop and Quiver came to hold two sets.
-- **This repository becomes public once it holds code,** because Armature is public and nobody else could build its screens otherwise. Making it public waits for Amos's word at the time. Before that:
-  - read every document here, and the history, for anything private, such as the other private repositories, CoQui's study and work owed elsewhere;
-  - add a license.
+- **This repository becomes public now that it holds code,** because Armature is public and nobody else could build its screens otherwise. Settled 12-26-2026:
+  - every document, drawing and pull request was read, and the history searched, for anything private, and nothing had to be removed;
+  - the license is MIT, the same as Armature's (decided: Amos);
+  - the mentions of CoQui's study and the working notes for Claude stay as they are (decided: Amos). Armature's own public repository has both.
 
 ## Work this makes in other repositories
 

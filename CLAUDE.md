@@ -15,7 +15,7 @@ The shared design system for Armature and every related tool Amos makes: how the
 
 ## The repo
 
-`mossglenn/armature-ui` on GitHub, private. It calls no hub. The design and its decisions are `DESIGN.md`; the order of work is `docs/plan.md`. Read `DESIGN.md` at the start of any session that changes how something looks.
+`mossglenn/armature-ui` on GitHub, under the MIT license. Public, or about to be (`docs/plan.md`), so nothing private goes into a file, a commit message or a pull request. It calls no hub. The design and its decisions are `DESIGN.md`; the order of work is `docs/plan.md`. Read `DESIGN.md` at the start of any session that changes how something looks.
 
 ## Repository map
 
@@ -33,6 +33,7 @@ The shared design system for Armature and every related tool Amos makes: how the
 - `docs/plan.md`: the steps, where each tool stands, and the work this makes elsewhere.
 - `docs/drawings/`: the approved screens as pictures; its `README.md` says what each shows.
 - `README.md`: what the repository is, for a person arriving.
+- `LICENSE`: MIT, the same as Armature's. The fonts have their own.
 
 ## Build and test
 
