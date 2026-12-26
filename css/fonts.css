@@ -1,0 +1,22 @@
+/*
+ * Geist and Geist Mono, bundled: Armature Desktop's security policy blocks
+ * remote fonts. The files are the `geist` package's, version 1.10.0, and their
+ * license is fonts/LICENSE.txt. Every weight is in the one variable file.
+ *
+ * Its own file, apart from theme.css, so that a tool which loads Geist another
+ * way (Next.js has next/font) does not load it twice.
+ */
+@font-face {
+  font-family: 'Geist';
+  src: url('../fonts/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../fonts/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

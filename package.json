@@ -8,11 +8,13 @@
     "node": ">=22"
   },
   "files": [
-    "css"
+    "css",
+    "fonts"
   ],
   "exports": {
     "./theme.css": "./css/theme.css",
-    "./tokens.css": "./css/tokens.css"
+    "./tokens.css": "./css/tokens.css",
+    "./fonts.css": "./css/fonts.css"
   },
   "scripts": {
     "build": "node scripts/build-tokens.mjs",
