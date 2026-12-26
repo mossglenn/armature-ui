@@ -23,7 +23,7 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 |---|---|
 | 1. Settle the design | Done 12-25-2026 |
 | 2. The values as code | Done 12-25-2026 (PR #3) |
-| 3. The first components | **Under way:** the button is built and reviewed (12-26-2026); the field and the menu are built and reviewed (12-26-2026); the status, the list row and the checkbox are next |
+| 3. The first components | **Under way:** the button is built and reviewed (12-26-2026); the field and the menu are built and reviewed (12-26-2026); so are the status, the list row and the checkbox; the notice and the dialog are left |
 | 4. One real screen: Quiver's item editor | After 3 |
 | 5. The rest of Quiver, and Armature Desktop | After 4 |
 | 6. The viewer's graph | After 3; does not wait for 4 or 5 |
@@ -70,7 +70,7 @@ Also in this step, and built with the button: Geist and Geist Mono shipped with 
 
 ### 4. One real screen
 
-Quiver's item editor, rebuilt from those components to match `docs/drawings/`. What it shows to be wrong is corrected here first, then in Quiver. This is the first change to a tool, so it goes through Quiver's own repository, branch and checks.
+Quiver's item editor, rebuilt from those components to match `docs/drawings/`. What it shows to be wrong is corrected here first, then in Quiver. It also settles whether the item list needs arrow keys, with a real bank (`DESIGN.md`, Decisions, 12-26-2026). This is the first change to a tool, so it goes through Quiver's own repository, branch and checks.
 
 ### 5. The rest of Quiver, and Armature Desktop
 
