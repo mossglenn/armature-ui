@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent } from 'storybook/test';
+import { expect, userEvent, waitFor } from 'storybook/test';
 import { TextArea, TextField } from './field';
 
 const meta = {
@@ -39,6 +39,39 @@ export const SeveralLines: Story = {
       defaultValue="Output bias refers to systematic skew in what the model produces, not in what it was trained on."
     />
   ),
+};
+
+/** It starts at one line and grows until its text fits, as it is typed, and when the box gets narrower. */
+export const GrowsWithItsText: Story = {
+  render: () => <TextArea label="Option" text="content" rows={1} defaultValue="Output bias" />,
+  play: async ({ canvas, userEvent }) => {
+    const box = canvas.getByLabelText('Option');
+    const fits = () => expect(box.scrollHeight).toBeLessThanOrEqual(box.clientHeight);
+    await expect(box.offsetHeight).toBe(40);
+    await userEvent.type(box, ', which is systematic skew in what the model produces, not in what it was trained on.');
+    await fits();
+    const wide = box.offsetHeight;
+    await expect(wide).toBeGreaterThan(40);
+    box.parentElement!.style.width = '200px';
+    await waitFor(() => expect(box.offsetHeight).toBeGreaterThan(wide));
+    await fits();
+  },
+};
+
+/** Text that is already long is all there when the box opens. */
+export const OpensOnLongText: Story = {
+  render: () => (
+    <TextArea
+      label="Option"
+      text="content"
+      rows={1}
+      defaultValue="A rule-based system follows explicit, hand-written logic; a machine learning model learns patterns from data."
+    />
+  ),
+  play: async ({ canvas }) => {
+    const box = canvas.getByLabelText('Option');
+    await expect(box.scrollHeight).toBeLessThanOrEqual(box.clientHeight);
+  },
 };
 
 export const Empty: Story = {

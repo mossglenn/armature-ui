@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Armature apps
-description: The shared visual system for Armature's working software. Draft 16, 12-26-2026.
+description: The shared visual system for Armature's working software. Draft 17, 12-26-2026.
 colors:
   primary: "#0A7798"
   light:
@@ -441,6 +441,7 @@ shadcn's `accent` means a hover fill, not this file's accent. Do not map one to 
   - **A button is secondary unless the code says otherwise,** so that a primary one is always a choice. **[Decided: Amos, 12-26-2026]**
   - **An icon alone** is a 32 px square, quiet unless said otherwise, and its name shows when the pointer rests on it. **[Proposed]**
 - **Fields.** Every field has a visible label in `meta` above it, unless the section's heading already names it. A control that can do nothing now, such as "move up" on the first option, is disabled in `rule-strong`. **[Decided: Amos, 12-25-2026]**
+- **A box for several lines** grows until its text fits, as it is typed and when the box gets narrower. It never shrinks on its own, since a person may have made it taller. **[Decided: Amos, 12-26-2026]**
   - **Height.** 32 px for one line in `body`, and 40 px in `content`, for words a learner will read. **[Proposed]**
   - **Something wrong** is said in words under the field, in `danger` with the cross, and the border turns `danger`. **[Decided: Amos, 12-26-2026]**
   - **Read only** keeps its text in `ink` and quiets its border to `rule`, so it can still be read. Use it, not disabled, for a value a person needs to see. **[Decided: Amos, 12-26-2026]**
@@ -539,6 +540,7 @@ None now. Questions 1 to 9 are settled and under Decisions. The next is number 1
 | 12-26-2026 | Removing something has its own dialog, which has to say what goes and what stays, and starts on Cancel | The rule in Voice is kept by the code, and a stray Enter removes nothing |
 | 12-26-2026 | The page behind a dialog dims by 40% in the light theme and 70% in the dark | The dimming color is the dark theme's own background, so 40% hardly shows there |
 | 12-26-2026 | A problem notice has a red border and the cross, and its sentence stays in `ink` | A notice can be longer than a field's error, and is easier to read this way |
+| 12-26-2026 | A box for several lines grows with its text, and does not shrink again by itself | In Quiver, a one-line option box hid the start of a longer option. The cost is some empty space after text is deleted |
 
 ## Sources
 

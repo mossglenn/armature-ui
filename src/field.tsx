@@ -1,4 +1,4 @@
-import { useId, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, type ComponentProps, type ReactNode } from 'react';
 import { cva } from 'class-variance-authority';
 import { cn } from './cn';
 import { StatusShape } from './status';
@@ -99,11 +99,40 @@ export function TextField({ label, labelHidden, error, className, id, text = 'bo
 
 export type TextAreaProps = TextProps & Omit<ComponentProps<'textarea'>, 'aria-label'>;
 
-/** Several lines, which a person can make taller. */
+/** Makes a box taller when its text no longer fits. It never makes one shorter, since a person may have made it taller. */
+const fit = (box: HTMLTextAreaElement | null) => {
+  if (!box || box.scrollHeight <= box.clientHeight) return;
+  box.style.height = `${box.scrollHeight + box.offsetHeight - box.clientHeight}px`;
+};
+
+function GrowingTextArea({ ref, onInput, ...props }: ComponentProps<'textarea'>) {
+  const box = useRef<HTMLTextAreaElement>(null);
+  useImperativeHandle(ref, () => box.current!);
+  // When it appears, and whenever the tool changes its text.
+  useLayoutEffect(() => fit(box.current), [props.value]);
+  // A narrower box wraps its text onto more lines.
+  useEffect(() => {
+    const watcher = new ResizeObserver(() => fit(box.current));
+    watcher.observe(box.current!);
+    return () => watcher.disconnect();
+  }, []);
+  return (
+    <textarea
+      ref={box}
+      onInput={(event) => {
+        fit(event.currentTarget);
+        onInput?.(event);
+      }}
+      {...props}
+    />
+  );
+}
+
+/** Several lines. `rows` is where it starts: it grows with its text, and a person can make it taller. */
 export function TextArea({ label, labelHidden, error, className, id, text = 'body', rows = 2, ...props }: TextAreaProps) {
   return (
     <Field {...{ label, labelHidden, error, className, id }}>
-      {(control) => <textarea rows={rows} className={textBox({ text, lines: 'several' })} {...props} {...control} />}
+      {(control) => <GrowingTextArea rows={rows} className={textBox({ text, lines: 'several' })} {...props} {...control} />}
     </Field>
   );
 }
