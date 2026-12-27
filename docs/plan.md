@@ -11,7 +11,7 @@ Read from each repository in December 2026.
 | Tool | Built with | To move over |
 |---|---|---|
 | Armature Desktop | Tauri 2, Vite 8, React 19, Tailwind 4, shadcn-style components | Take the shared colors and components |
-| Quiver | The same, with its own copy of Desktop's components | Take the shared colors and components. Its item editor is the first screen to rebuild |
+| Quiver | The same, with its own copy of Desktop's components | Has the shared colors and type on every screen, and its item list and editor use the shared components (12-26-2026). Its other screens still use its own copy |
 | The viewer | Next.js 16, React 19, Tailwind 4, React Flow | Take the colors, then the graph palette |
 | CoQui | Next.js 16, React 19, Tailwind 4, shadcn/ui on Radix | After its study (decided 12-25-2026). A redesign, not a color change |
 
@@ -24,8 +24,8 @@ All four use React 19 and Tailwind 4, so one set of components can serve them.
 | 1. Settle the design | Done 12-25-2026 |
 | 2. The values as code | Done 12-25-2026 (PR #3) |
 | 3. The first components | Done 12-26-2026. Amos tried them in Safari; a screen reader has not been tried |
-| 4. One real screen: Quiver's item editor | **Next** |
-| 5. The rest of Quiver, and Armature Desktop | After 4 |
+| 4. One real screen: Quiver's item editor | Built 12-26-2026 (Quiver PRs #55 and #56). Arrow keys in the item list still to settle |
+| 5. The rest of Quiver, and Armature Desktop | **Next** |
 | 6. The viewer's graph | After 3; does not wait for 4 or 5 |
 | 7. CoQui | After its study (decided) |
 
@@ -71,6 +71,14 @@ Also in this step, and built with the button: Geist and Geist Mono shipped with 
 ### 4. One real screen
 
 Quiver's item editor, rebuilt from those components to match `docs/drawings/`. What it shows to be wrong is corrected here first, then in Quiver. It also settles whether the item list needs arrow keys, with a real bank (`DESIGN.md`, Decisions, 12-26-2026). This is the first change to a tool, so it goes through Quiver's own repository, branch and checks.
+
+As built, in two parts: the look on every screen at once, then the item list and editor. Using the package in a real tool showed three things to be wrong, all corrected here:
+
+- Quiver could not type-check the package (PR #11).
+- A menu could not offer a choice of none, which an item with no Bloom's level needs (PR #12).
+- A one-line box hid the start of a longer option, so a box now grows with its text (PR #13).
+
+Left over: the drafter's form and the learner preview keep their old layout, and three panes are cramped in a narrow window, where `DESIGN.md` says they fold away. Both belong to step 5.
 
 ### 5. The rest of Quiver, and Armature Desktop
 
